@@ -16,6 +16,13 @@
   background: var(--sys-canvas);
 }
 
+/* The AtHomeCare app's lime tints (its /get-started). The rest of the site still uses the older mint ones
+   from css/style.css, so these only apply to the sign-up pages. */
+[data-theme="light"] .su-page {
+  --sys-primary-container: #e2f8bf; /* app --ref-primary-90 */
+  --sys-primary-subtle: #f1fbe3;    /* app --ref-primary-95 */
+}
+
 .su-header {
   position: sticky;
   top: 0;
@@ -329,7 +336,6 @@
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
   overflow: hidden;
   background: #fff; /* the illustrations are drawn on white, in both themes */
 }
@@ -357,19 +363,25 @@
   justify-content: center;
   width: 24px;
   height: 24px;
+  border: 2px solid var(--sys-outline-variant); /* empty ring until chosen, as in the app */
   border-radius: 50%;
   color: var(--sys-on-primary);
-  background: var(--sys-primary);
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
+
+.su-tile-check svg { opacity: 0; }
 
 .su-tile:has(:checked) {
   border-color: var(--sys-primary);
   background: color-mix(in srgb, var(--sys-primary-container) 40%, var(--sys-surface));
 }
 
-.su-tile:has(:checked) .su-tile-check { opacity: 1; }
+.su-tile:has(:checked) .su-tile-check {
+  border-color: var(--sys-primary);
+  background: var(--sys-primary);
+}
+
+.su-tile:has(:checked) .su-tile-check svg { opacity: 1; }
 .su-tile:has(:focus-visible) { outline: 2px solid var(--sys-focus-ring); outline-offset: 2px; }
 
 /* ===== Option lists (single and multiple choice) ===== */
@@ -1001,7 +1013,7 @@
   }
 
   .su-tile-img { width: 96px; flex-shrink: 0; }
-  .su-tile-check { top: 50%; right: 16px; transform: translateY(-50%); }
+  .su-tile-check { top: 12px; right: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

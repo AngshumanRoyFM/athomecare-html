@@ -1,10 +1,11 @@
 /**
- * AtHomeCare: sign-up flow ("I need a caregiver") on get-started.html.
+ * AtHomeCare: sign-up flow ("I need a caregiver"), the pages in get-started/.
  *
- * - Every screen is a <section data-step="…"> in the page; this shows one at a time.
- * - The step lives in the address (#child-care/when), so the browser's Back button works too.
- * - Answers are kept in sessionStorage for this tab only. The password is never stored.
- * - Next stays disabled until the step is answered. Nothing is sent to a server yet.
+ * - One page per step: get-started/index.html, care-type.html, {care type}/{step}.html, account/*.html.
+ *   <body data-page="housekeeping/size" data-root="../../"> says which step this is and where the site root is.
+ * - Answers are kept in sessionStorage for this tab only, so they carry from page to page. The password is never stored.
+ * - Next stays disabled until the step is answered, then goes to the next page. Nothing is sent to a server yet.
+ * - Opening a later page directly sends you back to the first step that still needs an answer.
  */
 (function () {
   "use strict";
@@ -29,14 +30,14 @@
   var STORE = "athomecare-signup";
   var MAX_KIDS = 6;
 
-  var steps = {};
-  document.querySelectorAll("[data-step]").forEach(function (el) { steps[el.getAttribute("data-step")] = el; });
+  var PAGE = document.body.getAttribute("data-page") || "start";
+  var ROOT = document.body.getAttribute("data-root") || "../";
+  var ENDING_FILES = { matching: "matching", email: "email", account: "create-account", done: "welcome" };
+  var section = document.querySelector("[data-step]");
   var bar = document.querySelector("[data-progress]");
   var progress = bar && bar.parentNode;
   var counter = document.querySelector("[data-step-count]");
   var STEP_COUNT = { "pet-care": true, "tutoring": true };
-  var matchTimer = null;
-  var firstRender = true;
 
   //-------------------------------------------------------//
   // Saved answers
@@ -45,9 +46,12 @@
     try { return JSON.parse(sessionStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
   }
 
+  // This page's answers replace what was saved for them; answers from other pages are kept.
   function save() {
-    var data = {};
-    document.querySelectorAll("[data-step-form] [name]").forEach(function (f) {
+    var data = load();
+    var fields = document.querySelectorAll("[data-step-form] [name]");
+    fields.forEach(function (f) { delete data[f.name]; });
+    fields.forEach(function (f) {
       if (f.type === "password") return;
       if (f.type === "radio") { if (f.checked) data[f.name] = f.value; return; }
       if (f.type === "checkbox" || f.name === "cc-child") {
@@ -58,8 +62,12 @@
       data[f.name] = f.value.trim();
     });
     Object.keys(data).forEach(function (k) { if (data[k] === "" || data[k].length === 0) delete data[k]; });
-    try { sessionStorage.setItem(STORE, JSON.stringify(data)); } catch (e) { /* private mode: answers just aren't kept */ }
+    store(data);
     return data;
+  }
+
+  function store(data) {
+    try { sessionStorage.setItem(STORE, JSON.stringify(data)); } catch (e) { /* private mode: answers just aren't kept */ }
   }
 
   function restore() {
@@ -80,10 +88,7 @@
     });
   }
 
-  function answer(name) {
-    var checked = document.querySelector('[name="' + name + '"]:checked');
-    return checked ? checked.value : "";
-  }
+  function answer(name) { return load()[name] || ""; }
 
   //-------------------------------------------------------//
   // Which steps apply, in order
@@ -102,8 +107,32 @@
     return list;
   }
 
-  function sectionFor(id) {
-    return steps[id] || steps[id.split("/").pop()];
+  // Step id -> its page, e.g. "housekeeping/size" -> get-started/housekeeping/size.html
+  function urlFor(id) {
+    var last = id.split("/").pop();
+    var base = ROOT + "get-started/";
+    if (id === "start") return base + "index.html";
+    if (ENDING_FILES[last]) return base + "account/" + ENDING_FILES[last] + ".html";
+    return base + id + ".html";
+  }
+
+  // Has this (earlier) step been answered? Checked against the saved answers, since its page isn't open.
+  var NEEDS = {
+    "care-type": "care-type", "email": "email", "account": "first-name",
+    "child-care/location": "cc-zip", "child-care/when": "cc-when", "child-care/kind": "cc-kind",
+    "senior-care/setting": "sc-setting", "senior-care/help": "sc-help", "senior-care/location": "sc-zip",
+    "adult-care/help": "ac-help", "adult-care/location": "ac-zip",
+    "housekeeping/cleaning": "hk-cleaning", "housekeeping/size": "hk-size", "housekeeping/location": "hk-zip",
+    "pet-care/when": "pc-when", "pet-care/service": "pc-service", "pet-care/location": "pc-zip",
+    "tutoring/level": "tu-level", "tutoring/when": "tu-when", "tutoring/subjects": "tu-subjects",
+    "tutoring/location": "tu-zip", "tutoring/format": "tu-format"
+  };
+
+  function answered(id, data) {
+    if (id === "child-care/children") return (data["cc-child"] || []).length > 0 || (data["cc-expecting"] || []).length > 0;
+    if (id === "pet-care/pets") return (+data["pc-dogs"] || 0) + (+data["pc-cats"] || 0) + (+data["pc-other"] || 0) > 0;
+    var key = NEEDS[id] || NEEDS[id.split("/").pop()];
+    return !key || !!data[key];
   }
 
   //-------------------------------------------------------//
@@ -206,7 +235,7 @@
   }
 
   function fill(v) {
-    var data = save();
+    var data = load();
     var zip = data[(PREFIX[v] || "") + "-zip"] || "";
     var city = cityFor(zip);
     var values = {
@@ -224,48 +253,47 @@
       if (values[key] !== undefined) el.textContent = values[key];
     });
     document.querySelectorAll("[data-fill-href]").forEach(function (a) {
-      a.setAttribute("href", "find%20care/" + (v || "child-care") + ".html");
+      a.setAttribute("href", ROOT + "find%20care/" + (v || "child-care") + ".html");
     });
   }
 
-  function go(id, replace) {
-    if (replace) history.replaceState(null, "", "#" + id);
-    else location.hash = id;
-    if (replace) render();
+  // The id of this page's step in the flow: care-type pages are "housekeeping/size",
+  // the shared ending is "housekeeping/email" for whichever care type was chosen.
+  function currentId(v) {
+    return ENDING_FILES[PAGE] ? v + "/" + PAGE : PAGE;
   }
 
   function render() {
-    clearTimeout(matchTimer);
-    var id = decodeURIComponent(location.hash.slice(1)) || "start";
-    var v = id.indexOf("/") > -1 ? id.split("/")[0] : "";
+    var data = load();
+    var folder = PAGE.indexOf("/") > -1 ? PAGE.split("/")[0] : "";
 
-    // A care type in the address that wasn't chosen (or a stale link): start that type's questions
-    if (v && FLOWS[v] && vertical() !== v) {
-      var tile = document.querySelector('[name="care-type"][value="' + v + '"]');
-      if (tile) { tile.checked = true; save(); }
+    // Opened a care type's page directly (or from an old link): that becomes the chosen care type
+    if (folder && FLOWS[folder] && data["care-type"] !== folder) {
+      data["care-type"] = folder;
+      store(data);
     }
 
-    var list = path(vertical());
-    if (list.indexOf(id) < 0) { go("start", true); return; }
+    var v = vertical();
+    var id = currentId(v);
+    var list = path(v);
+    // Not part of this flow (e.g. senior care's help page after choosing a community): back to its first question
+    if (list.indexOf(id) < 0) { location.replace(urlFor(v ? list[2] : "care-type")); return; }
 
-    // Don't skip ahead: stop at the first step that still needs an answer
+    // Don't skip ahead: go to the first earlier step that still needs an answer
     for (var i = 0; i < list.indexOf(id); i++) {
-      var s = sectionFor(list[i]);
-      if (s && !stepOk(s)) { go(list[i], true); return; }
+      if (!answered(list[i], data)) { location.replace(urlFor(list[i])); return; }
     }
 
-    var section = sectionFor(id);
-    Object.keys(steps).forEach(function (k) { steps[k].hidden = steps[k] !== section; });
     fill(v);
     refresh(section);
 
     // Before a care type is chosen, measure against the child-care path so the bar doesn't jump to the end
-    var full = vertical() ? list : path("child-care");
+    var full = v ? list : path("child-care");
     var pct = Math.max(4, Math.round((list.indexOf(id) / (full.length - 1)) * 100));
     if (bar) bar.style.width = pct + "%";
     if (progress) {
       progress.setAttribute("aria-valuenow", pct);
-      progress.hidden = id.split("/").pop() === "matching"; // care.com drops the bar while it searches
+      progress.hidden = PAGE === "matching"; // care.com drops the bar while it searches
     }
 
     // "Step 2 of 6": care.com shows it in the pet care and tutoring flows. Finding matches and the welcome screen aren't counted.
@@ -277,24 +305,19 @@
     }
 
     var title = section.querySelector(".su-title");
-    if (title) {
-      document.title = title.innerText.trim() + " · AtHomeCare"; // innerText skips the other care types' hidden wording
-      if (!firstRender) title.focus({ preventScroll: true }); // tells screen readers the step changed
-    }
-    firstRender = false;
-    window.scrollTo(0, 0);
+    if (title) document.title = title.innerText.trim() + " · AtHomeCare"; // innerText skips the other care types' hidden wording
 
-    // "Finding matches" moves on by itself, and Back skips over it
-    if (id.split("/").pop() === "matching") {
+    // "Finding matches" moves on by itself (and Back from the email page skips over it)
+    if (PAGE === "matching") {
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      matchTimer = setTimeout(function () { location.replace("#" + v + "/email"); }, reduce ? 1200 : 3200);
+      setTimeout(function () { location.replace(urlFor(v + "/email")); }, reduce ? 1200 : 3200);
     }
   }
 
   function neighbour(dir) {
-    var id = decodeURIComponent(location.hash.slice(1)) || "start";
-    var list = path(vertical());
-    var i = list.indexOf(id) + dir;
+    var v = vertical();
+    var list = path(v);
+    var i = list.indexOf(currentId(v)) + dir;
     if (dir < 0 && list[i] && /\/matching$/.test(list[i])) i += dir;
     return list[Math.max(0, Math.min(i, list.length - 1))];
   }
@@ -423,7 +446,7 @@
   });
 
   //-------------------------------------------------------//
-  // Wiring: answers, Next, Back, the get-started cards
+  // Wiring: answers, Next, Back
   //-------------------------------------------------------//
   document.querySelectorAll("[data-step-form]").forEach(function (form) {
     var section = form.closest("[data-step]");
@@ -436,18 +459,13 @@
       e.preventDefault();
       if (!stepOk(section)) return;
       save();
-      go(neighbour(1));
+      location.href = urlFor(neighbour(1));
     });
   });
 
   document.addEventListener("click", function (e) {
-    var back = e.target.closest("[data-back]");
-    if (back) { go(neighbour(-1)); return; }
-    var to = e.target.closest("[data-go]");
-    if (to) go(to.getAttribute("data-go"));
+    if (e.target.closest("[data-back]")) location.href = urlFor(neighbour(-1));
   });
-
-  window.addEventListener("hashchange", render);
 
   restore();
   renumberKids();

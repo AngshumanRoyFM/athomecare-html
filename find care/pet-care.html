@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><!--
+  AtHomeCare — Pet care — one of the "Find care" pages.
+  Shares css/style.css with landing.html; the page-specific blocks are in css/care-pages.css.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/care-pages.css">
+  <meta name="theme-color" content="#ffffff">
+  <title>Pet care in Denver: sitters, dog walkers and boarding | AtHomeCare</title>
+  <meta name="description"
+    content="Find background-checked pet sitters, dog walkers, boarding and groomers in Denver. Read reviews from local pet owners and book in minutes.">
+  <link rel="icon" href="../images/athomecare-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Outfit:wght@600;800&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&amp;display=swap">
+</head>
+
+<body class="care-page ls-page">
+  <div class="min-h-viewport bg-surface">
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md transition-shadow pt-[env(safe-area-inset-top)] ">
+      <div
+        class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 relative h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-1 lg:gap-8 min-w-0">
+          <details class="mnav lg:hidden">
+            <summary aria-label="Menu"
+              class="-ml-2 w-12 h-12 rounded-full inline-flex items-center justify-center cursor-pointer text-on-surface hover:bg-on-surface/8 active:bg-on-surface/12"><svg
+                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="mnav-open" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg
+                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="mnav-close" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></summary>
+            <nav class="mnav-panel" aria-label="Menu">
+              <p class="mnav-label">Find care</p>
+              <div class="mnav-list">
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg></span>Child care<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="child-care.html">Intro to child care</a></li><li><a class="mnav-sub-link" href="babysitters.html">Babysitters</a></li><li><a class="mnav-sub-link" href="overnight-babysitters.html">Overnight babysitters</a></li><li><a class="mnav-sub-link" href="nannies.html">Nannies</a></li><li><a class="mnav-sub-link" href="night-nannies.html">Night nannies</a></li><li><a class="mnav-sub-link" href="day-care.html">Daycares</a></li><li><a class="mnav-sub-link" href="drop-in-child-care.html">Drop-in child care</a></li><li><a class="mnav-sub-link" href="preschools.html">Preschools</a></li><li><a class="mnav-sub-link" href="activities-camps.html">Activities &amp; camps<span class="mega-new">New</span></a></li><li><a class="mnav-sub-link" href="mothers-helpers.html">Mothers helpers</a></li><li><a class="mnav-sub-link" href="after-school-transportation.html">After school transportation</a></li></ul>
+                </details>
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9M2 15l6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg></span>Senior care<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="senior-care.html">Intro to senior care</a></li><li><a class="mnav-sub-link" href="in-home-caregivers.html">In-home caregivers</a></li><li><a class="mnav-sub-link" href="senior-transportation.html">Senior transportation</a></li><li><a class="mnav-sub-link" href="companion-care.html">Companion care</a></li><li><a class="mnav-sub-link" href="hospice-support.html">Hospice support</a></li><li><a class="mnav-sub-link" href="respite-care.html">Respite care</a></li><li><a class="mnav-sub-link" href="senior-living-communities.html">Senior living communities</a></li><li><a class="mnav-sub-link" href="assisted-living.html">Assisted living</a></li><li><a class="mnav-sub-link" href="independent-living.html">Independent living</a></li><li><a class="mnav-sub-link" href="dementia-care.html">Dementia care</a></li><li><a class="mnav-sub-link" href="memory-care-facilities.html">Memory care facilities</a></li></ul>
+                </details>
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Adult care<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="adult-care.html">Intro to adult care</a></li><li><a class="mnav-sub-link" href="in-home-caregivers.html">In-home care</a></li><li><a class="mnav-sub-link" href="post-surgery-support.html">Post-surgery support</a></li><li><a class="mnav-sub-link" href="special-needs-adult-care.html">Special needs adult care</a></li><li><a class="mnav-sub-link" href="respite-care.html">Respite care</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Mobility assistance</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Transportation</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Household tasks</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Errands</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Personal hygiene</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Personal care</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Medication prompting</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Companionship</a></li><li><a class="mnav-sub-link" href="adult-care.html#help-with">Specialized care</a></li></ul>
+                </details>
+                <details class="mnav-cat" open>
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>Pet care<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="pet-care.html" aria-current="page">Intro to pet care</a></li><li><a class="mnav-sub-link" href="pet-sitters.html">Pet sitters</a></li><li><a class="mnav-sub-link" href="home-pet-sitting.html">Home pet sitting</a></li><li><a class="mnav-sub-link" href="cat-sitters.html">Cat sitters</a></li><li><a class="mnav-sub-link" href="dog-sitters.html">Dog sitters</a></li><li><a class="mnav-sub-link" href="bird-sitters.html">Bird sitters</a></li><li><a class="mnav-sub-link" href="dog-walkers.html">Dog walkers</a></li><li><a class="mnav-sub-link" href="pet-boarding.html">Pet boarding</a></li><li><a class="mnav-sub-link" href="dog-boarding-kennels.html">Dog boarding kennels</a></li><li><a class="mnav-sub-link" href="pet-groomers.html">Pet groomers</a></li><li><a class="mnav-sub-link" href="dog-groomers.html">Dog groomers</a></li><li><a class="mnav-sub-link" href="pet-trainers.html">Pet trainers</a></li><li><a class="mnav-sub-link" href="cat-trainers.html">Cat trainers</a></li><li><a class="mnav-sub-link" href="doggy-day-care.html">Doggy day care</a></li></ul>
+                </details>
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4M22 5h-4"/></svg></span>Housekeeping<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="housekeeping.html">Intro to housekeeping</a></li><li><a class="mnav-sub-link" href="standard-cleaning.html">Standard cleaning</a></li><li><a class="mnav-sub-link" href="deep-cleaning.html">Deep cleaning</a></li><li><a class="mnav-sub-link" href="move-out-cleaning.html">Move-in/move-out cleaning</a></li><li><a class="mnav-sub-link" href="specialty-cleaning.html">Speciality cleaning</a></li><li><a class="mnav-sub-link" href="laundry-services.html">Laundry services</a></li><li><a class="mnav-sub-link" href="housekeepers.html">Housekeepers</a></li><li><a class="mnav-sub-link" href="live-in-housekeepers.html">Live-in housekeepers</a></li><li><a class="mnav-sub-link" href="housekeeper-cooks.html">Housekeeper cooks</a></li><li><a class="mnav-sub-link" href="house-cleaners.html">House cleaners</a></li><li><a class="mnav-sub-link" href="cleaning-ladies.html">Cleaning ladies</a></li><li><a class="mnav-sub-link" href="maids.html">Maids</a></li><li><a class="mnav-sub-link" href="house-sitters.html">House sitters</a></li></ul>
+                </details>
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>Tutoring<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="tutoring.html">Intro to tutoring</a></li><li><a class="mnav-sub-link" href="private-tutors.html">Private tutors</a></li><li><a class="mnav-sub-link" href="special-needs-tutors.html">Special needs tutors</a></li><li><a class="mnav-sub-link" href="math-tutors.html">Math tutors</a></li><li><a class="mnav-sub-link" href="reading-tutors.html">Reading tutors</a></li><li><a class="mnav-sub-link" href="english-tutors.html">English tutors</a></li><li><a class="mnav-sub-link" href="spanish-tutors.html">Spanish tutors</a></li><li><a class="mnav-sub-link" href="science-tutors.html">Science tutors</a></li><li><a class="mnav-sub-link" href="chemistry-tutors.html">Chemistry tutors</a></li><li><a class="mnav-sub-link" href="violin-lessons.html">Violin lessons</a></li><li><a class="mnav-sub-link" href="piano-lessons.html">Piano lessons</a></li><li><a class="mnav-sub-link" href="tutoring.html#explore">View all categories</a></li></ul>
+                </details>
+              </div>
+              <p class="mnav-label">Find jobs</p>
+              <div class="mnav-list">
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Find jobs<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="../find-jobs/become-a-caregiver.html">Become a caregiver</a></li><li><a class="mnav-sub-link" href="../find-jobs/success-on-athomecare.html">Success on AtHomeCare</a></li><li><a class="mnav-sub-link" href="../find-jobs/safety-center.html">Safety center</a></li><li><a class="mnav-sub-link" href="../find-jobs/caregiver-jobs.html">Caregiver jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/child-care-jobs.html">Child care jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/nanny-jobs.html">Nanny jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/babysitting-jobs.html">Babysitting jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/senior-care-jobs.html">Senior care jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/housekeeping-jobs.html">Housekeeping jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/house-cleaning-jobs.html">House cleaning jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/pet-care-jobs.html">Pet care jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/pet-sitting-jobs.html">Pet sitting jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/dog-walking-jobs.html">Dog walking jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/tutoring-jobs.html">Tutoring jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/part-time-jobs.html">Part-time jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/full-time-jobs.html">Full-time jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/all-jobs.html">All jobs</a></li><li><a class="mnav-sub-link" href="../find-jobs/job-categories.html">View all categories</a></li></ul>
+                </details>
+              </div>
+              <p class="mnav-label">For businesses</p>
+              <div class="mnav-list">
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>List your business<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="../list-your-business/early-learning-centers.html">Early learning centers</a></li><li><a class="mnav-sub-link" href="../list-your-business/senior-living-centers.html">Senior living communities</a></li><li><a class="mnav-sub-link" href="../list-your-business/activity-providers.html">Tutoring &amp; activities</a></li></ul>
+                </details>
+              </div>
+              <p class="mnav-label">Resources</p>
+              <div class="mnav-list">
+                <details class="mnav-cat">
+                  <summary><span class="nav-drop-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>Resources<span class="mnav-cat-chev" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></summary>
+                  <ul class="mnav-sub"><li><a class="mnav-sub-link" href="../resources/about-us.html">About us</a></li><li><a class="mnav-sub-link" href="../resources/safety-center.html">Safety center</a></li><li><a class="mnav-sub-link" href="../resources/articles-and-guides.html">Articles and guides</a></li><li><a class="mnav-sub-link" href="../resources/cost-of-care-calculator.html">Cost of care calculator</a></li><li><a class="mnav-sub-link" href="../resources/employer-sponsored-benefits.html">Employer-sponsored benefits</a></li><li><a class="mnav-sub-link" href="../resources/household-payroll.html">Household tax &amp; payroll</a></li><li><a class="mnav-sub-link" href="../resources/help.html">Help center</a></li></ul>
+                </details>
+              </div>
+              <ul class="mnav-more">
+                <li><a href="../landing.html#how">How it works</a></li>
+                <li><a href="../landing.html#safety">Safety</a></li>
+                <li><a href="#">Sign in</a></li>
+              </ul>
+            </nav>
+          </details><a aria-label="AtHomeCare home" class="no-underline shrink-0" href="../landing.html"><span
+              class="inline-flex items-center gap-1 "><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9"
+                aria-hidden="true">
+                <path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z"
+                  class="fill-logo-ink"></path>
+                <path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent">
+                </path>
+              </svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span
+                  class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+          <nav aria-label="Main" class="hidden lg:flex items-center gap-1">
+            <div class="nav-drop">
+              <button type="button" aria-controls="care-mega-menu"
+                class="nav-drop-btn h-10 px-3 rounded-full inline-flex items-center gap-1 bg-transparent border-none cursor-pointer text-label-lg hover:bg-on-surface/8 hover:text-on-surface text-on-surface">Find
+                care <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <div id="care-mega-menu" class="mega">
+              <ul class="mega-cats">
+                <li class="mega-cat">
+                  <a class="mega-cat-link" href="child-care.html">Child care<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  <div class="mega-pane">
+                    <ul class="mega-col"><li><a class="mega-link" href="babysitters.html">Babysitters</a></li><li><a class="mega-link" href="overnight-babysitters.html">Overnight babysitters</a></li><li><a class="mega-link" href="nannies.html">Nannies</a></li><li><a class="mega-link" href="night-nannies.html">Night nannies</a></li><li><a class="mega-link" href="day-care.html">Daycares</a></li><li><a class="mega-link" href="drop-in-child-care.html">Drop-in child care</a></li></ul>
+                    <ul class="mega-col"><li><a class="mega-link" href="preschools.html">Preschools</a></li><li><a class="mega-link" href="activities-camps.html">Activities &amp; camps<span class="mega-new">New</span></a></li><li><a class="mega-link" href="mothers-helpers.html">Mothers helpers</a></li><li><a class="mega-link" href="after-school-transportation.html">After school transportation</a></li></ul>
+                    <div class="mega-more"><p class="mega-more-title">More info</p><ul class="mega-col"><li><a class="mega-more-link" href="child-care.html">Intro to child care</a></li><li><a class="mega-more-link" href="../landing.html#faq">Plans &amp; pricing</a></li><li><a class="mega-more-link" href="../find-jobs/safety-center.html">Safety center</a></li><li><a class="mega-more-link" href="#">Employer-sponsored benefits</a></li></ul></div>
+                  </div>
+                </li><li class="mega-cat">
+                  <a class="mega-cat-link" href="senior-care.html">Senior care<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  <div class="mega-pane">
+                    <ul class="mega-col"><li><a class="mega-link" href="in-home-caregivers.html">In-home caregivers</a></li><li><a class="mega-link" href="senior-transportation.html">Senior transportation</a></li><li><a class="mega-link" href="companion-care.html">Companion care</a></li><li><a class="mega-link" href="hospice-support.html">Hospice support</a></li><li><a class="mega-link" href="respite-care.html">Respite care</a></li><li><a class="mega-link" href="senior-living-communities.html">Senior living communities</a></li></ul>
+                    <ul class="mega-col"><li><a class="mega-link" href="assisted-living.html">Assisted living</a></li><li><a class="mega-link" href="independent-living.html">Independent living</a></li><li><a class="mega-link" href="dementia-care.html">Dementia care</a></li><li><a class="mega-link" href="memory-care-facilities.html">Memory care facilities</a></li></ul>
+                    <div class="mega-more"><p class="mega-more-title">More info</p><ul class="mega-col"><li><a class="mega-more-link" href="#">Senior Care Advisor: Get a comprehensive plan from an expert<span class="mega-new">New</span></a></li><li><a class="mega-more-link" href="senior-care.html">Intro to senior care</a></li><li><a class="mega-more-link" href="../landing.html#faq">Plans &amp; pricing</a></li><li><a class="mega-more-link" href="../find-jobs/safety-center.html">Safety center</a></li><li><a class="mega-more-link" href="#">Employer-sponsored benefits</a></li></ul></div>
+                  </div>
+                </li><li class="mega-cat">
+                  <a class="mega-cat-link" href="adult-care.html">Adult care<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  <div class="mega-pane">
+                    <ul class="mega-col"><li><a class="mega-link" href="in-home-caregivers.html">In-home care</a></li><li><a class="mega-link" href="post-surgery-support.html">Post-surgery support</a></li><li><a class="mega-link" href="special-needs-adult-care.html">Special needs adult care</a></li><li><a class="mega-link" href="respite-care.html">Respite care</a></li><li><a class="mega-link" href="adult-care.html#help-with">Mobility assistance</a></li><li><a class="mega-link" href="adult-care.html#help-with">Transportation</a></li><li><a class="mega-link" href="adult-care.html#help-with">Household tasks</a></li><li><a class="mega-link" href="adult-care.html#help-with">Errands</a></li></ul>
+                    <ul class="mega-col"><li><a class="mega-link" href="adult-care.html#help-with">Personal hygiene</a></li><li><a class="mega-link" href="adult-care.html#help-with">Personal care</a></li><li><a class="mega-link" href="adult-care.html#help-with">Medication prompting</a></li><li><a class="mega-link" href="adult-care.html#help-with">Companionship</a></li><li><a class="mega-link" href="adult-care.html#help-with">Specialized care</a></li></ul>
+                    <div class="mega-more"><p class="mega-more-title">More info</p><ul class="mega-col"><li><a class="mega-more-link" href="#">Senior Care Advisor: Get a comprehensive plan from an expert<span class="mega-new">New</span></a></li><li><a class="mega-more-link" href="adult-care.html">Intro to adult care</a></li><li><a class="mega-more-link" href="../landing.html#faq">Plans &amp; pricing</a></li><li><a class="mega-more-link" href="../find-jobs/safety-center.html">Safety center</a></li><li><a class="mega-more-link" href="#">Employer-sponsored benefits</a></li></ul></div>
+                  </div>
+                </li><li class="mega-cat is-default">
+                  <a class="mega-cat-link" href="pet-care.html">Pet care<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  <div class="mega-pane">
+                    <ul class="mega-col"><li><a class="mega-link" href="pet-sitters.html">Pet sitters</a></li><li><a class="mega-link" href="home-pet-sitting.html">Home pet sitting</a></li><li><a class="mega-link" href="cat-sitters.html">Cat sitters</a></li><li><a class="mega-link" href="dog-sitters.html">Dog sitters</a></li><li><a class="mega-link" href="bird-sitters.html">Bird sitters</a></li><li><a class="mega-link" href="dog-walkers.html">Dog walkers</a></li><li><a class="mega-link" href="pet-boarding.html">Pet boarding</a></li></ul>
+                    <ul class="mega-col"><li><a class="mega-link" href="dog-boarding-kennels.html">Dog boarding kennels</a></li><li><a class="mega-link" href="pet-groomers.html">Pet groomers</a></li><li><a class="mega-link" href="dog-groomers.html">Dog groomers</a></li><li><a class="mega-link" href="pet-trainers.html">Pet trainers</a></li><li><a class="mega-link" href="cat-trainers.html">Cat trainers</a></li><li><a class="mega-link" href="doggy-day-care.html">Doggy day care</a></li></ul>
+                    <div class="mega-more"><p class="mega-more-title">More info</p><ul class="mega-col"><li><a class="mega-more-link" href="pet-care.html" aria-current="page">Intro to pet care</a></li><li><a class="mega-more-link" href="../landing.html#faq">Plans &amp; pricing</a></li><li><a class="mega-more-link" href="../find-jobs/safety-center.html">Safety center</a></li><li><a class="mega-more-link" href="#">Employer-sponsored benefits</a></li></ul></div>
+                  </div>
+                </li><li class="mega-cat">
+                  <a class="mega-cat-link" href="housekeeping.html">Housekeeping<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  <div class="mega-pane">
+                    <ul class="mega-col"><li><a class="mega-link" href="standard-cleaning.html">Standard cleaning</a></li><li><a class="mega-link" href="deep-cleaning.html">Deep cleaning</a></li><li><a class="mega-link" href="move-out-cleaning.html">Move-in/move-out cleaning</a></li><li><a class="mega-link" href="specialty-cleaning.html">Speciality cleaning</a></li><li><a class="mega-link" href="laundry-services.html">Laundry services</a></li><li><a class="mega-link" href="housekeepers.html">Housekeepers</a></li><li><a class="mega-link" href="live-in-housekeepers.html">Live-in housekeepers</a></li></ul>
+                    <ul class="mega-col"><li><a class="mega-link" href="housekeeper-cooks.html">Housekeeper cooks</a></li><li><a class="mega-link" href="house-cleaners.html">House cleaners</a></li><li><a class="mega-link" href="cleaning-ladies.html">Cleaning ladies</a></li><li><a class="mega-link" href="maids.html">Maids</a></li><li><a class="mega-link" href="house-sitters.html">House sitters</a></li></ul>
+                    <div class="mega-more"><p class="mega-more-title">More info</p><ul class="mega-col"><li><a class="mega-more-link" href="housekeeping.html">Intro to housekeeping</a></li><li><a class="mega-more-link" href="../landing.html#faq">Plans &amp; pricing</a></li><li><a class="mega-more-link" href="../find-jobs/safety-center.html">Safety center</a></li><li><a class="mega-more-link" href="#">Employer-sponsored benefits</a></li></ul></div>
+                  </div>
+                </li><li class="mega-cat">
+                  <a class="mega-cat-link" href="tutoring.html">Tutoring<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+                  <div class="mega-pane">
+                    <ul class="mega-col"><li><a class="mega-link" href="private-tutors.html">Private tutors</a></li><li><a class="mega-link" href="special-needs-tutors.html">Special needs tutors</a></li><li><a class="mega-link" href="math-tutors.html">Math tutors</a></li><li><a class="mega-link" href="reading-tutors.html">Reading tutors</a></li><li><a class="mega-link" href="english-tutors.html">English tutors</a></li><li><a class="mega-link" href="spanish-tutors.html">Spanish tutors</a></li></ul>
+                    <ul class="mega-col"><li><a class="mega-link" href="science-tutors.html">Science tutors</a></li><li><a class="mega-link" href="chemistry-tutors.html">Chemistry tutors</a></li><li><a class="mega-link" href="violin-lessons.html">Violin lessons</a></li><li><a class="mega-link" href="piano-lessons.html">Piano lessons</a></li><li><a class="mega-link" href="tutoring.html#explore">View all categories</a></li></ul>
+                    <div class="mega-more"><p class="mega-more-title">More info</p><ul class="mega-col"><li><a class="mega-more-link" href="tutoring.html">Intro to tutoring</a></li><li><a class="mega-more-link" href="../landing.html#faq">Plans &amp; pricing</a></li><li><a class="mega-more-link" href="../find-jobs/safety-center.html">Safety center</a></li><li><a class="mega-more-link" href="#">Employer-sponsored benefits</a></li></ul></div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            </div><a href="../landing.html#how"
+              class="h-10 px-3 rounded-full inline-flex items-center no-underline text-label-lg text-on-surface-variant hover:bg-on-surface/8 hover:text-on-surface">How
+              it works</a><a href="../landing.html#safety"
+              class="h-10 px-3 rounded-full inline-flex items-center no-underline text-label-lg text-on-surface-variant hover:bg-on-surface/8 hover:text-on-surface">Safety</a><div class="nav-drop">
+              <button type="button" aria-controls="jobs-mega-menu"
+                class="nav-drop-btn h-10 px-3 rounded-full inline-flex items-center gap-1 bg-transparent border-none cursor-pointer text-label-lg hover:bg-on-surface/8 hover:text-on-surface text-on-surface-variant">Find
+                jobs <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <div id="jobs-mega-menu" class="mega jobs-mega">
+              <div><p class="mega-more-title">Get started</p><ul class="mega-col"><li><a class="mega-link jobs-start-link" href="../find-jobs/become-a-caregiver.html">Become a caregiver</a></li><li><a class="mega-link jobs-start-link" href="../find-jobs/success-on-athomecare.html">Success on AtHomeCare</a></li><li><a class="mega-link jobs-start-link" href="../find-jobs/safety-center.html">Safety center</a></li></ul></div>
+              <div><p class="mega-more-title">Explore jobs</p><ul class="mega-col jobs-mega-grid"><li><a class="mega-more-link" href="../find-jobs/caregiver-jobs.html">Caregiver jobs</a></li><li><a class="mega-more-link" href="../find-jobs/child-care-jobs.html">Child care jobs</a></li><li><a class="mega-more-link" href="../find-jobs/nanny-jobs.html">Nanny jobs</a></li><li><a class="mega-more-link" href="../find-jobs/babysitting-jobs.html">Babysitting jobs</a></li><li><a class="mega-more-link" href="../find-jobs/senior-care-jobs.html">Senior care jobs</a></li><li><a class="mega-more-link" href="../find-jobs/housekeeping-jobs.html">Housekeeping jobs</a></li><li><a class="mega-more-link" href="../find-jobs/house-cleaning-jobs.html">House cleaning jobs</a></li><li><a class="mega-more-link" href="../find-jobs/pet-care-jobs.html">Pet care jobs</a></li><li><a class="mega-more-link" href="../find-jobs/pet-sitting-jobs.html">Pet sitting jobs</a></li><li><a class="mega-more-link" href="../find-jobs/dog-walking-jobs.html">Dog walking jobs</a></li><li><a class="mega-more-link" href="../find-jobs/tutoring-jobs.html">Tutoring jobs</a></li><li><a class="mega-more-link" href="../find-jobs/part-time-jobs.html">Part-time jobs</a></li><li><a class="mega-more-link" href="../find-jobs/full-time-jobs.html">Full-time jobs</a></li><li><a class="mega-more-link" href="../find-jobs/all-jobs.html">All jobs</a></li><li><a class="mega-more-link" href="../find-jobs/job-categories.html">View all categories</a></li></ul></div>
+            </div>
+            </div><div class="nav-drop">
+              <button type="button" aria-controls="biz-mega-menu"
+                class="nav-drop-btn h-10 px-3 rounded-full inline-flex items-center gap-1 bg-transparent border-none cursor-pointer text-label-lg hover:bg-on-surface/8 hover:text-on-surface text-on-surface-variant">List
+                your business <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <div id="biz-mega-menu" class="mega biz-mega">
+              <ul class="mega-col"><li><a class="mega-link biz-mega-link" href="../list-your-business/early-learning-centers.html">Early learning centers</a></li><li><a class="mega-link biz-mega-link" href="../list-your-business/senior-living-centers.html">Senior living communities</a></li><li><a class="mega-link biz-mega-link" href="../list-your-business/activity-providers.html">Tutoring &amp; activities</a></li></ul>
+            </div>
+            </div><div class="nav-drop">
+              <button type="button" aria-controls="res-mega-menu"
+                class="nav-drop-btn h-10 px-3 rounded-full inline-flex items-center gap-1 bg-transparent border-none cursor-pointer text-label-lg hover:bg-on-surface/8 hover:text-on-surface text-on-surface-variant">Resources <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down transition-transform" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <div id="res-mega-menu" class="mega biz-mega res-mega">
+              <ul class="mega-col"><li><a class="mega-link biz-mega-link" href="../resources/about-us.html">About us</a></li><li><a class="mega-link biz-mega-link" href="../resources/safety-center.html">Safety center</a></li><li><a class="mega-link biz-mega-link" href="../resources/articles-and-guides.html">Articles and guides</a></li><li><a class="mega-link biz-mega-link" href="../resources/cost-of-care-calculator.html">Cost of care calculator</a></li><li><a class="mega-link biz-mega-link" href="../resources/employer-sponsored-benefits.html">Employer-sponsored benefits</a></li><li><a class="mega-link biz-mega-link" href="../resources/household-payroll.html">Household tax &amp; payroll</a></li><li><a class="mega-link biz-mega-link" href="../resources/help.html">Help center</a></li></ul>
+            </div>
+            </div>
+          </nav>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0"><a
+            class="inline-flex items-center justify-center gap-2 font-display no-underline whitespace-nowrap transition-colors h-10 px-6 rounded-2xl text-label-lg text-primary hover:bg-primary/8 max-sm:hidden"
+            href="/login">Sign in</a><a
+            class="inline-flex items-center justify-center gap-2 font-display no-underline whitespace-nowrap transition-colors h-10 px-6 rounded-2xl text-label-lg bg-brand-accent text-on-brand-accent hover:brightness-95 max-sm:h-10 max-sm:px-5 font-bold"
+            href="../get-started.html">Join now</a></div>
+      </div>
+    </header>
+    <p class="ls-promo">Holiday plans? Get 20% off your first month with code SNOWDAY20 through 12/31/2026.</p>
+    <main>
+      <section class="ls-hero" aria-labelledby="ls-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ls-hero-inner">
+          <div class="ls-hero-copy hero-card-in">
+            <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../landing.html">Home</a></li><li aria-current="page">Pet care</li></ol></nav>
+            <h1 id="ls-title" class="ls-h1">Find pet care your pets will love</h1>
+            <p class="ls-lede">From daily dog walks to overnight sitting, AtHomeCare connects Denver pet parents with caring, reviewed pet sitters, walkers, groomers and trainers nearby.</p>
+            <form class="ls-zip" role="search" action="#results">
+              <label class="ls-zip-field"><span class="sr-only">ZIP code</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><input type="text" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP code" maxlength="5"></label>
+              <button type="submit" class="ls-btn ls-btn-lg">Get started</button>
+            </form>
+            <p class="ls-trust"><span class="ls-badge" title="Background-checked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Background-checked</span></span><strong>All caregivers with this badge are background-checked.</strong> <a href="../landing.html#safety">Learn more</a></p>
+          </div>
+          <div class="ls-collage">
+            <img class="ls-collage-main" src="../images/hero-pet.webp" alt="A pet sitter hugging a happy golden retriever on a living room rug while a cat watches from the sofa" fetchpriority="high">
+            <img class="ls-collage-a" src="../images/hero-pet-trainers.webp" alt="" loading="lazy">
+            <img class="ls-collage-b" src="../images/hero-dog-walkers.webp" alt="" loading="lazy">
+            <img class="ls-collage-c" src="../images/hero-home-pet-sitting.webp" alt="" loading="lazy">
+          </div>
+        </div>
+      </section>
+      <section class="ct-values" aria-labelledby="values-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="values-title" class="ls-h2 ct-center">We take the guesswork out of pet care</h2>
+          <ul class="ex-why-list"><li class="reveal"><span class="ls-stat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Profiles you can trust</h3><p>Every pet caregiver on AtHomeCare builds a detailed profile, and you can request background checks before anyone gets a key to your home.</p></li><li class="reveal"><span class="ls-stat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg></span><h3>Real reviews from pet parents</h3><p>Read honest ratings from Denver families who have booked walks, sitting and grooming, so you know who your pets will love before you hire.</p></li><li class="reveal"><span class="ls-stat-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>Easy, direct messaging</h3><p>Chat with sitters and walkers, share feeding notes and quirks, and set up a meet-and-greet without ever giving out your phone number.</p></li></ul>
+        </div>
+      </section>
+      <section class="ls-results ct-seasons" aria-labelledby="seasons-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="seasons-title" class="ls-h2">Pet care for every stage of life</h2>
+          <ul class="ct-season-grid"><li class="ct-season reveal"><a href="pet-trainers.html"><img src="../images/hero-pet-trainers.webp" alt="" loading="lazy"><span class="ct-season-body"><span class="ct-season-title">New puppy or kitten</span><span>Little ones need frequent potty breaks, gentle socializing and early training. Find sitters and trainers who know how to set your newest family member up for success.</span><span class="svc-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a></li><li class="ct-season reveal"><a href="dog-walkers.html"><img src="../images/hero-dog-walkers.webp" alt="" loading="lazy"><span class="ct-season-body"><span class="ct-season-title">Busy workdays</span><span>Long meetings and longer commutes shouldn’t mean a lonely pup. Book a midday dog walker or doggy day care so your pet gets exercise and company.</span><span class="svc-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a></li><li class="ct-season reveal"><a href="home-pet-sitting.html"><img src="../images/hero-home-pet-sitting.webp" alt="" loading="lazy"><span class="ct-season-body"><span class="ct-season-title">Travel and time away</span><span>Heading to the mountains or out of state? Choose a sitter who stays at your home or a cozy boarding spot where your pet is treated like family.</span><span class="svc-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a></li><li class="ct-season reveal"><a href="pet-sitters.html"><img src="../images/hero-pet-sitters.webp" alt="" loading="lazy"><span class="ct-season-body"><span class="ct-season-title">Senior pets</span><span>Older dogs and cats need patience, slower walks and careful medication routines. Find experienced sitters who are comfortable with stiff joints, special diets and extra naps.</span><span class="svc-link">Learn more <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></span></a></li></ul>
+        </div>
+      </section>
+      <section class="ct-services" aria-labelledby="svc-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="svc-title" class="ls-h2">Pet care services tailored to your needs</h2>
+          <ul class="ct-svc-grid"><li class="reveal"><a class="ct-svc" href="pet-sitters.html"><span><span class="ct-svc-title">Pet sitters</span><span>Reliable drop-in visits and overnight care for dogs, cats and every pet in between.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="dog-walkers.html"><span><span class="ct-svc-title">Dog walkers</span><span>Daily or occasional walks that keep your dog happy, tired and well exercised.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="cat-sitters.html"><span><span class="ct-svc-title">Cat sitters</span><span>Calm visits for feeding, litter boxes, playtime and plenty of chin scratches.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="dog-sitters.html"><span><span class="ct-svc-title">Dog sitters</span><span>Attentive sitters who follow your dog’s routine while you’re at work or away.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="pet-boarding.html"><span><span class="ct-svc-title">Pet boarding</span><span>Comfortable stays in a caregiver’s home or a local boarding facility near you.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="doggy-day-care.html"><span><span class="ct-svc-title">Doggy day care</span><span>Supervised play, rest and socializing for dogs who love company during the day.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="dog-groomers.html"><span><span class="ct-svc-title">Dog groomers</span><span>Baths, trims, nail clips and brush-outs that leave your pup looking and feeling great.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="pet-trainers.html"><span><span class="ct-svc-title">Pet trainers</span><span>Positive, patient training for puppies, rescues and pets learning brand-new manners.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li><li class="reveal"><a class="ct-svc" href="bird-sitters.html"><span><span class="ct-svc-title">Bird sitters</span><span>Knowledgeable caregivers for parrots, parakeets and other feathered friends who need daily attention.</span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li></ul>
+        </div>
+      </section>
+      <section class="ct-steps" aria-labelledby="steps-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ct-steps-inner">
+          <div><h2 id="steps-title" class="ls-h2">Get started for free</h2><a class="ls-btn ct-steps-btn" href="../get-started.html">Join free</a></div>
+          <ol class="ct-step-list"><li class="reveal"><span class="ct-step-n">1</span><h3>Tell us about your pet</h3><p>Share your pet’s breed, age, personality and routine so we can match you with caregivers who fit.</p></li><li class="reveal"><span class="ct-step-n">2</span><h3>Browse and connect</h3><p>Compare profiles, reviews and rates, then message favorites to ask questions and schedule a meet-and-greet.</p></li><li class="reveal"><span class="ct-step-n">3</span><h3>Book with confidence</h3><p>Choose the caregiver your pet clicked with, confirm the details and enjoy peace of mind while you’re away.</p></li></ol>
+        </div>
+      </section>
+      <section class="ls-reviews" aria-labelledby="trust-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="ls-row-head"><h2 id="trust-title" class="ls-h2">Trusted by pet parents like you</h2></div>
+          <ul class="ct-trust"><li class="ls-review"><span class="ls-stars" role="img" aria-label="Rated 5 out of 5"><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span></span><blockquote>Our rescue pup was nervous around strangers, but the walker we found on AtHomeCare took it slow. Now Biscuit runs to the door every afternoon when she arrives.</blockquote><p class="ls-review-name">Megan T.</p><p class="ls-review-by">Dog mom · Arvada</p></li><li class="ls-review"><span class="ls-stars" role="img" aria-label="Rated 5 out of 5"><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span></span><blockquote>We travel for work a few times a year, and having a sitter stay with our two cats has been a game changer. They barely notice we’re gone.</blockquote><p class="ls-review-name">Daniel R.</p><p class="ls-review-by">Cat dad of two · Capitol Hill, Denver</p></li><li class="ls-review"><span class="ls-stars" role="img" aria-label="Rated 5 out of 5"><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span><span class="ls-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span></span><blockquote>Our senior lab needs pills twice a day and help on the stairs. Our sitter handles it all and sends photos every evening.</blockquote><p class="ls-review-name">Laura K.</p><p class="ls-review-by">Dog mom · Littleton</p></li></ul>
+        </div>
+      </section>
+      <section id="faq" class="ls-faq scroll-mt-20" aria-labelledby="faq-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ls-faq-inner">
+          <h2 id="faq-title" class="ls-h2">It’s okay to have questions</h2>
+          <div class="ls-faq-list"><details class="ls-faq-item">
+              <summary>How much does pet sitting cost in Denver?<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Rates vary by service and experience. Drop-in visits often run $20–30, dog walks $20–28 for 30 minutes, and overnight sitting $65–110 per night. Each caregiver lists their own rates on their profile, so you can compare before you reach out.</p>
+            </details><details class="ls-faq-item">
+              <summary>Can I meet a pet sitter before booking?<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Absolutely, and we recommend it. Message a caregiver to set up a short meet-and-greet at your home or a nearby park. It’s a great way to see how they interact with your pet and walk through feeding and routine notes.</p>
+            </details><details class="ls-faq-item">
+              <summary>Are pet caregivers background checked?<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Caregivers can complete background checks through AtHomeCare, and you can see which checks are on file right on their profile. You can also request additional screening before hiring, and we encourage checking references and reviews too.</p>
+            </details><details class="ls-faq-item">
+              <summary>What should I leave for my pet sitter?<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Leave food, treats, leashes, medications with clear dosing notes, your vet’s contact information and an emergency contact. A short written routine covering meal times, walks and any quirks helps your sitter keep things familiar for your pet.</p>
+            </details><details class="ls-faq-item">
+              <summary>Can I find care for pets other than cats and dogs?<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <p>Yes. Many caregivers on AtHomeCare are comfortable with birds, rabbits, guinea pigs, reptiles and fish. Use filters or mention your pet in your message to find someone with the right experience and comfort level.</p>
+            </details></div>
+        </div>
+      </section>
+      <section class="ls-articles" aria-labelledby="articles-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="ls-row-head">
+            <h2 id="articles-title" class="ls-h2">Pet care articles &amp; guides</h2>
+            <div class="ls-arrows"><button type="button" class="ls-arrow" data-scroll-prev aria-controls="articles-track" aria-label="Previous articles"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="ls-arrow" data-scroll-next aria-controls="articles-track" aria-label="Next articles"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          </div>
+          <ul id="articles-track" class="ls-track">
+            <li class="ls-article">
+                <a href="#?">
+                  <img src="../images/hero-pet-trainers.webp" alt="" loading="lazy">
+                  <h3>How to choose a dog walker you can trust</h3>
+                  <p><time>October 6, 2026</time> - From meet-and-greets to key handoffs, here’s what to ask a potential dog walker and the red flags worth watching for before you hand over the leash.</p>
+                </a>
+              </li><li class="ls-article">
+                <a href="#?">
+                  <img src="../images/hero-dog-walkers.webp" alt="" loading="lazy">
+                  <h3>Getting your pet ready for holiday travel season</h3>
+                  <p><time>November 3, 2026</time> - Whether your pet stays home with a sitter or heads to boarding, a little prep in early November makes holiday trips calmer for everyone, including your pet.</p>
+                </a>
+              </li><li class="ls-article">
+                <a href="#?">
+                  <img src="../images/hero-home-pet-sitting.webp" alt="" loading="lazy">
+                  <h3>Caring for senior pets through a Colorado winter</h3>
+                  <p><time>November 17, 2026</time> - Cold mornings, icy sidewalks and dry air can be tough on older dogs and cats. Here are simple ways to keep aging pets comfortable all season.</p>
+                </a>
+              </li><li class="ls-article">
+                <a href="#?">
+                  <img src="../images/hero-pet-sitters.webp" alt="" loading="lazy">
+                  <h3>Boarding versus in-home sitting: which is right for you?</h3>
+                  <p><time>December 1, 2026</time> - Both options have real benefits. We compare cost, routine, socializing and stress levels so you can confidently pick the best fit for your pet’s personality and needs.</p>
+                </a>
+              </li><li class="ls-article">
+                <a href="#?">
+                  <img src="../images/hero-pet.webp" alt="" loading="lazy">
+                  <h3>Puppy’s first winter: training tips for cold weather</h3>
+                  <p><time>December 8, 2026</time> - Short days and snowy yards can slow down potty training. Trainers share practical ways to keep your new puppy learning and on schedule this winter.</p>
+                </a>
+              </li>
+          </ul>
+        </div>
+      </section>
+      <section id="explore" class="ls-more-sec scroll-mt-20" aria-labelledby="cities-title">
+        <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="cities-title" class="ls-h2">Search pet care providers near you</h2>
+          <ul class="ct-cities"><li><a href="#?">Pet care in Denver</a></li><li><a href="#?">Pet care in Aurora</a></li><li><a href="#?">Pet care in Lakewood</a></li><li><a href="#?">Pet care in Boulder</a></li><li><a href="#?">Pet care in Littleton</a></li><li><a href="#?">Pet care in Arvada</a></li><li><a href="#?">Pet care in Highlands Ranch</a></li><li><a href="#?">Pet care in Centennial</a></li><li><a href="#?">Pet care in Westminster</a></li><li><a href="#?">Pet care in Thornton</a></li><li><a href="#?">Pet care in Parker</a></li><li><a href="#?">Pet care in Englewood</a></li></ul>
+        </div>
+      </section>
+    </main>
+    <footer id="site-footer"
+      class="bg-inverse-surface text-inverse-on-surface dark:bg-surface-container-lowest dark:text-on-surface dark:border-t dark:border-outline-subtle pt-12 sm:pt-16 pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
+      <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ">
+        <div class="grid gap-8 sm:gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr_auto]">
+          <div class="sm:col-span-2 lg:col-span-1"><a class="inline-flex items-center gap-2 no-underline text-inherit"
+              href="../landing.html"><span class="inline-flex items-center gap-1.5 "><svg viewBox="0 8 64 48"
+                  class="shrink-0 w-10 h-10" aria-hidden="true">
+                  <path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z"
+                    class="fill-current"></path>
+                  <path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent">
+                  </path>
+                </svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[26px]"><span
+                    class="text-current">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+            <p class="m-0 mt-4 max-w-xs text-body-md opacity-75">Trusted care for every stage of family life — close to
+              home.</p>
+          </div>
+          <nav aria-label="About AtHomeCare" class="hidden lg:block">
+            <h2 class="m-0 text-title-sm">About AtHomeCare</h2>
+            <ul class="m-0 mt-5 p-0 list-none flex flex-col gap-3 text-body-md">
+              <li><a href="../resources/about-us.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">About
+                  us</a></li>
+              <li><a href="#"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Newsroom</a>
+              </li>
+              <li><a href="#"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Careers</a>
+              </li>
+              <li><a href="#"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Terms
+                  of use</a></li>
+              <li><a href="#"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Privacy
+                  policy</a></li>
+              <li><a href="#"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">AtHomeCare
+                  Foundation</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Get help" class="hidden lg:block">
+            <h2 class="m-0 text-title-sm">Get help</h2>
+            <ul class="m-0 mt-5 p-0 list-none flex flex-col gap-3 text-body-md">
+              <li><a href="../resources/safety-center.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Safety</a>
+              </li>
+              <li><a href="../resources/articles-and-guides.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Guides
+                  &amp; articles</a></li>
+              <li><a href="../resources/help.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Help
+                  center</a></li>
+              <li><a href="../resources/help.html#contact"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Contact
+                  us</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Discover" class="hidden lg:block">
+            <h2 class="m-0 text-title-sm">Discover</h2>
+            <ul class="m-0 mt-5 p-0 list-none flex flex-col gap-3 text-body-md">
+              <li><a href="../list-your-business/early-learning-centers.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">List
+                  your day-care</a></li>
+              <li><a href="../list-your-business/activity-providers.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">List
+                  your classes &amp; camps</a></li>
+              <li><a href="../list-your-business/senior-living-centers.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">List
+                  your senior living home</a></li>
+              <li><a href="#"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Become
+                  a partner</a></li>
+              <li><a href="../resources/cost-of-care-calculator.html"
+                  class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Care
+                  cost guides</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2 class="m-0 text-title-sm">Get the app</h2>
+            <div class="mt-5 flex flex-wrap lg:flex-col gap-3"><a href="#"
+                class="h-12 pl-3 pr-5 rounded-2xl border border-current/25 inline-flex items-center gap-2.5 no-underline text-inherit hover:bg-current/10 transition-colors"><svg
+                  xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-apple" aria-hidden="true">
+                  <path d="M12 6.528V3a1 1 0 0 1 1-1"></path>
+                  <path
+                    d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21">
+                  </path>
+                </svg><span class="leading-tight text-left"><span class="block text-[11px] opacity-75">Download on
+                    the</span><span class="block text-label-lg">App Store</span></span></a><a href="#"
+                class="h-12 pl-3 pr-5 rounded-2xl border border-current/25 inline-flex items-center gap-2.5 no-underline text-inherit hover:bg-current/10 transition-colors"><svg
+                  xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-play" aria-hidden="true">
+                  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+                </svg><span class="leading-tight text-left"><span class="block text-[11px] opacity-75">Get it
+                    on</span><span class="block text-label-lg">Google Play</span></span></a></div>
+            <ul class="m-0 mt-6 p-0 list-none flex gap-2" aria-label="AtHomeCare on social media">
+              <li><a href="#" aria-label="Facebook"
+                  class="w-10 h-10 rounded-full border border-current/25 inline-flex items-center justify-center text-inherit hover:bg-current/10 transition-colors"><svg
+                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.5 8H16V5h-2.5C11.2 5 10 6.5 10 8.6V11H8v3h2v7h3v-7h2.3l.5-3H13V9.2c0-.7.5-1.2 1.5-1.2z"
+                      fill="currentColor" stroke="none"></path>
+                  </svg></a></li>
+              <li><a href="#" aria-label="Instagram"
+                  class="w-10 h-10 rounded-full border border-current/25 inline-flex items-center justify-center text-inherit hover:bg-current/10 transition-colors"><svg
+                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle>
+                  </svg></a></li>
+              <li><a href="#" aria-label="YouTube"
+                  class="w-10 h-10 rounded-full border border-current/25 inline-flex items-center justify-center text-inherit hover:bg-current/10 transition-colors"><svg
+                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect>
+                    <path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"></path>
+                  </svg></a></li>
+              <li><a href="#" aria-label="LinkedIn"
+                  class="w-10 h-10 rounded-full border border-current/25 inline-flex items-center justify-center text-inherit hover:bg-current/10 transition-colors"><svg
+                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect>
+                    <path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6S16 11.3 16 13v3"></path>
+                  </svg></a></li>
+              <li><a href="#" aria-label="X"
+                  class="w-10 h-10 rounded-full border border-current/25 inline-flex items-center justify-center text-inherit hover:bg-current/10 transition-colors"><svg
+                    width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 4.5l14 15M19 4.5l-14 15"></path>
+                  </svg></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-10 lg:mt-14 border-t border-current/15">
+          <details class="group border-b border-current/15 lg:hidden">
+            <summary
+              class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer py-5 flex items-center justify-between lg:justify-start gap-2 text-title-sm hover:opacity-80">
+              About AtHomeCare<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-chevron-down transition-transform duration-300 group-open:rotate-180"
+                aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg></summary>
+            <ul
+              class="m-0 pb-5 p-0 list-none grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-1 lg:gap-y-3 text-body-md">
+              <li><a href="../resources/about-us.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">About
+                  us</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Newsroom</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Careers</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Terms
+                  of use</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Privacy
+                  policy</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">AtHomeCare
+                  Foundation</a></li>
+            </ul>
+          </details>
+          <details class="group border-b border-current/15 lg:hidden">
+            <summary
+              class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer py-5 flex items-center justify-between lg:justify-start gap-2 text-title-sm hover:opacity-80">
+              Get help<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-chevron-down transition-transform duration-300 group-open:rotate-180"
+                aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg></summary>
+            <ul
+              class="m-0 pb-5 p-0 list-none grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-1 lg:gap-y-3 text-body-md">
+              <li><a href="../resources/safety-center.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Safety</a>
+              </li>
+              <li><a href="../resources/articles-and-guides.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Guides
+                  &amp; articles</a></li>
+              <li><a href="../resources/help.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Help
+                  center</a></li>
+              <li><a href="../resources/help.html#contact"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Contact
+                  us</a></li>
+            </ul>
+          </details>
+          <details class="group border-b border-current/15 lg:hidden">
+            <summary
+              class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer py-5 flex items-center justify-between lg:justify-start gap-2 text-title-sm hover:opacity-80">
+              Discover<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-chevron-down transition-transform duration-300 group-open:rotate-180"
+                aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg></summary>
+            <ul
+              class="m-0 pb-5 p-0 list-none grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-1 lg:gap-y-3 text-body-md">
+              <li><a href="../list-your-business/early-learning-centers.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">List
+                  your day-care</a></li>
+              <li><a href="../list-your-business/activity-providers.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">List
+                  your classes &amp; camps</a></li>
+              <li><a href="../list-your-business/senior-living-centers.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">List
+                  your senior living home</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Become
+                  a partner</a></li>
+              <li><a href="../resources/cost-of-care-calculator.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Care
+                  cost guides</a></li>
+            </ul>
+          </details>
+          <details class="group border-b border-current/15 ">
+            <summary
+              class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer py-5 flex items-center justify-between lg:justify-start gap-2 text-title-sm hover:opacity-80">
+              Popular searches<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-chevron-down transition-transform duration-300 group-open:rotate-180"
+                aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg></summary>
+            <ul
+              class="m-0 pb-5 p-0 list-none grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-1 lg:gap-y-3 text-body-md">
+              <li><a href="babysitters.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Babysitters
+                  near me</a></li>
+              <li><a href="nannies.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Full-time
+                  nannies</a></li>
+              <li><a href="in-home-caregivers.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Elder
+                  care at home</a></li>
+              <li><a href="adult-care.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Adult
+                  care at home</a></li>
+              <li><a href="night-nannies.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Postpartum doulas</a></li>
+              <li><a href="day-care.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Day-care
+                  centers</a></li>
+              <li><a href="dog-walkers.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Dog walkers</a></li>
+              <li><a href="house-cleaners.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">House cleaners</a></li>
+              <li><a href="math-tutors.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Math tutors</a></li>
+              <li><a href="special-needs-care.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Special needs nannies</a></li>
+              <li><a href="dementia-care.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Dementia care</a></li>
+            </ul>
+          </details>
+          <details class="group border-b border-current/15 ">
+            <summary
+              class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer py-5 flex items-center justify-between lg:justify-start gap-2 text-title-sm hover:opacity-80">
+              Find caregivers by city<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-chevron-down transition-transform duration-300 group-open:rotate-180"
+                aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg></summary>
+            <ul
+              class="m-0 pb-5 p-0 list-none grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-1 lg:gap-y-3 text-body-md">
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Boulder</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Highlands Ranch</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Lakewood</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Littleton</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Arvada</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Aurora</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Denver</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Westminster</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Englewood</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Centennial</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Thornton</a>
+              </li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Parker</a>
+              </li>
+            </ul>
+          </details>
+          <details class="group border-b border-current/15 ">
+            <summary
+              class="list-none [&amp;::-webkit-details-marker]:hidden cursor-pointer py-5 flex items-center justify-between lg:justify-start gap-2 text-title-sm hover:opacity-80">
+              Guides<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-chevron-down transition-transform duration-300 group-open:rotate-180"
+                aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg></summary>
+            <ul
+              class="m-0 pb-5 p-0 list-none grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-1 lg:gap-y-3 text-body-md">
+              <li><a href="../resources/hiring-a-nanny-guide.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Choosing
+                  a nanny</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Signs
+                  a parent needs help</a></li>
+              <li><a href="../resources/cost-of-care-calculator.html"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">What
+                  care costs</a></li>
+              <li><a href="#"
+                  class="block py-2 lg:py-0 no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Caring
+                  after surgery</a></li>
+            </ul>
+          </details>
+        </div>
+        <div class="mt-10 max-w-4xl flex flex-col gap-3 text-body-sm opacity-65">
+          <p class="m-0">Background checks are not always complete and can’t guarantee safety. Always meet caregivers,
+            ask for references and choose with care.</p>
+          <p class="m-0">AtHomeCare does not employ any caregiver and isn’t responsible for the conduct of any user.
+            Information in profiles, job posts and messages is written by users; check that the person you choose is
+            right for your needs and follows local law.</p>
+        </div>
+        <div
+          class="mt-10 pt-6 border-t border-current/15 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 text-body-sm">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2"><span class="opacity-75">© <!-- -->2026<!-- -->
+              AtHomeCare</span><a href="#"
+              class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Terms
+              of use</a><a href="#"
+              class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Privacy
+              policy</a><a href="#"
+              class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Cookie
+              settings</a><a href="#"
+              class="no-underline text-inherit opacity-75 hover:opacity-100 hover:underline underline-offset-4 transition-opacity">Sitemap</a>
+          </div><span class="inline-flex items-center gap-2 h-9 px-4 rounded-full border border-current/25 w-fit"><svg
+              xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-globe" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg> United States · English</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../js/care-pages.js" defer></script>
+</body>
+
+</html>

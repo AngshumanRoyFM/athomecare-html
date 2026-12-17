@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><!--
+  AtHomeCare sign-up, "I need a caregiver": step "phone".
+  Steps follow care.com's get-started flow; the look follows the AtHomeCare app's /get-started.
+  js/signup.js keeps the answers for this browser tab and links each step to the next.
+  Nothing is sent anywhere yet: the account step only shows the welcome screen.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/signup.css">
+  <meta name="theme-color" content="#f2f7f3">
+  <title>Stay in the loop · AtHomeCare</title>
+  <meta name="description" content="Join AtHomeCare free and find trusted child care, senior care, adult care, housekeepers, pet care and tutors near you.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../images/athomecare-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Outfit:wght@600;800&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&amp;display=swap">
+  <script src="../../js/signup.js" defer></script>
+</head>
+
+<body class="su-page" data-page="phone" data-root="../../">
+  <header class="su-header">
+    <div class="su-header-inner">
+      <a class="su-logo" aria-label="AtHomeCare home" href="../../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+      <p class="su-step-count" data-step-count hidden></p>
+      <a class="su-close" href="../../landing.html" aria-label="Close" title="Close"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+    </div>
+    <div class="su-progress" role="progressbar" aria-label="Sign-up progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4">
+      <div class="su-progress-bar" data-progress></div>
+    </div>
+  </header>
+
+  <main class="su-main">
+    <h1 class="sr-only">Join AtHomeCare</h1>
+    <noscript><p class="su-sub">Sign-up needs JavaScript. Please turn it on and reload the page.</p></noscript>
+
+        <!-- ================= phone ================= -->
+        <section class="su-step" data-step="phone" aria-labelledby="t-phone">
+          <div class="su-card"><form class="su-form" data-step-form novalidate>
+<p class="su-banner" role="status"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Account created!</span></p>
+<hgroup class="su-head"><h2 id="t-phone" class="su-title" tabindex="-1">Stay in the loop</h2><p class="su-sub">Add your mobile number and we’ll text you when it matters.</p></hgroup>
+<div class="su-body">
+<ul class="su-ticks"><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Updates on your search</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A heads-up when <span data-fill="noun">caregivers</span> reply</span></li><li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Offers on AtHomeCare membership</span></li></ul>
+<div><div class="su-field"><input id="su-phone" class="su-input" type="tel" name="phone" inputmode="tel" autocomplete="tel-national" placeholder=" " required data-phone aria-describedby="su-phone-err"><label class="su-field-label" for="su-phone">Mobile number</label><svg class="su-field-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div>
+<p id="su-phone-err" class="su-error" hidden>Enter a 10-digit US mobile number.</p></div>
+<label class="su-check su-consent"><input type="checkbox" name="sms-ok" value="yes" required><span>I agree to get automated texts, including marketing, from AtHomeCare at this number. Agreeing isn’t needed to use AtHomeCare. Message and data rates may apply; how often varies. Reply STOP to opt out or HELP for help. See our <a href="#?">Terms</a> and <a href="#?">Privacy policy</a>.</span></label>
+</div>
+<div class="su-actions su-actions-stack"><button type="submit" class="su-btn su-btn-primary" disabled>Add my number</button><button type="button" class="su-btn su-btn-text" data-skip>Skip for now</button></div>
+</form></div>
+        </section>
+  </main>
+</body>
+
+</html>

@@ -23,7 +23,11 @@
   };
   // After the account: an optional phone number, the job post (housekeeping so far), then plans and the welcome page
   var ENDING = ["matching", "email", "account", "phone"];
-  var JOB = { "housekeeping": ["often", "start", "extras", "pay", "notes"] };
+  // Each care type has its own job questions (as care.com does); "days" is skipped for one-time pet care
+  var JOB = {
+    "housekeeping": ["often", "start", "extras", "pay", "notes"],
+    "pet-care": ["schedule", "days", "pay", "notes"]
+  };
   var CLOSING = ["plans", "done"];
   var PREFIX = { "child-care": "cc", "senior-care": "sc", "adult-care": "ac", "housekeeping": "hk", "pet-care": "pc", "tutoring": "tu" };
   var NOUN = {
@@ -110,7 +114,10 @@
       if (v === "senior-care" && s === "help" && answer("sc-setting") && answer("sc-setting") !== "IN_HOME") return;
       list.push(v + "/" + s);
     });
-    ENDING.concat(JOB[v] || [], CLOSING).forEach(function (s) { list.push(v + "/" + s); });
+    ENDING.concat(JOB[v] || [], CLOSING).forEach(function (s) {
+      if (v === "pet-care" && s === "days" && answer("pc-type") === "One time") return;
+      list.push(v + "/" + s);
+    });
     return list;
   }
 
@@ -133,7 +140,8 @@
     "pet-care/when": "pc-when", "pet-care/service": "pc-service", "pet-care/location": "pc-zip",
     "tutoring/level": "tu-level", "tutoring/when": "tu-when", "tutoring/subjects": "tu-subjects",
     "tutoring/location": "tu-zip", "tutoring/format": "tu-format",
-    "housekeeping/often": "hk-often", "housekeeping/start": "hk-start", "housekeeping/extras": "hk-supplies", "housekeeping/pay": "hk-pay-min"
+    "housekeeping/often": "hk-often", "housekeeping/start": "hk-start", "housekeeping/extras": "hk-supplies", "housekeeping/pay": "hk-pay-min",
+    "pet-care/schedule": "pc-start", "pet-care/pay": "pc-pay-min"
   };
 
   function answered(id, data) {
@@ -169,6 +177,10 @@
     if (f.hasAttribute("data-month")) return v === "" || monthOk(v);
     if (f.hasAttribute("data-phone")) return v.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length === 10;
     if (f.hasAttribute("data-date")) return v !== "" && v >= today();
+    if (f.hasAttribute("data-date-after")) {
+      var from = document.getElementById(f.getAttribute("data-date-after"));
+      return v === "" || v >= (from.value || today());
+    }
     if (f.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     if (f.type === "password") return v.length >= 8;
     if (f.required) return v !== "";
@@ -258,6 +270,38 @@
     return text + (flexible && flexible.length ? " (flexible)" : "");
   }
 
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // Half-hours from midnight -> "9:00 AM" (48 is midnight at the end of the day)
+  function clock(n) {
+    var h = Math.floor(n / 2) % 24;
+    return ((h + 11) % 12 + 1) + ":" + (n % 2 ? "30" : "00") + " " + (h < 12 ? "AM" : "PM");
+  }
+
+  function money(lo, hi, top) { return "$" + lo + "–$" + hi + (top ? "+" : "") + " an hour"; }
+
+  // What the welcome page lists about the posted job, or null if this care type has no job post (yet)
+  function jobFacts(v, d) {
+    if (!JOB[v] || !answered(v + "/" + JOB[v][0], d)) return null;
+    var list = (d[PREFIX[v] + "-extras"] || []);
+    if (v === "housekeeping") return [
+      ["How often", d["hk-often"] || "Not set"],
+      ["Starts", startText(d["hk-start"], d["hk-flexible"])],
+      ["Pay", d["hk-pay-min"] ? money(d["hk-pay-min"], d["hk-pay-max"]) : "Not set"],
+      ["Extras", list.join(", ") || "None"]
+    ];
+    var once = d["pc-type"] === "One time";
+    var when = once ? clock(+d["pc-time-min"]) + "–" + clock(+d["pc-time-max"])
+      : [(d["pc-days"] || []).join(", "), d["pc-specific"] ? clock(+d["pc-hours-min"]) + "–" + clock(+d["pc-hours-max"]) : (d["pc-times"] || []).join(", ")]
+        .filter(Boolean).join(" · ") || "Flexible";
+    return [
+      ["Schedule", once ? "One time" : "Recurring"],
+      ["Dates", startText(d["pc-start"], !once && d["pc-flexible"]) + (d["pc-end"] ? " to " + startText(d["pc-end"]) : "")],
+      [once ? "Time" : "Days and times", when + ((once ? d["pc-vary"] : d["pc-vary-days"]) ? " (may vary)" : "")],
+      ["Pay", d["pc-pay-min"] ? money(d["pc-pay-min"], d["pc-pay-max"], +d["pc-pay-max"] >= 50) : "Not set"]
+    ];
+  }
+
   function fill(v) {
     var data = load();
     var zip = data[(PREFIX[v] || "") + "-zip"] || "";
@@ -265,12 +309,23 @@
     var values = {
       noun: NOUN[v] || "caregivers", "noun-one": NOUN_ONE[v] || "caregiver", zip: zip || "you", first: data["first-name"] || "friend",
       place: city ? "in " + city : zip ? "near " + zip : "near you",
-      count: zip ? 120 + (+zip % 90) : 150, // placeholder: how many are "near you"
-      "job-often": data["hk-often"] || "Not set",
-      "job-start": startText(data["hk-start"], data["hk-flexible"]),
-      "job-pay": data["hk-pay-min"] ? "$" + data["hk-pay-min"] + "–$" + data["hk-pay-max"] + " an hour" : "Not set",
-      "job-extras": (data["hk-extras"] || []).join(", ") || "None"
+      count: zip ? 120 + (+zip % 90) : 150 // placeholder: how many are "near you"
     };
+    values["noun-cap"] = cap(values.noun);
+    values["noun-one-cap"] = cap(values["noun-one"]);
+    var facts = jobFacts(v, data);
+    document.querySelectorAll("[data-job]").forEach(function (el) { el.hidden = !facts; });
+    document.querySelectorAll("[data-no-job]").forEach(function (el) { el.hidden = !!facts; });
+    var dl = document.querySelector("[data-job-facts]");
+    if (dl && facts) {
+      dl.textContent = "";
+      facts.forEach(function (f) {
+        var row = document.createElement("div");
+        row.appendChild(document.createElement("dt")).textContent = f[0];
+        row.appendChild(document.createElement("dd")).textContent = f[1];
+        dl.appendChild(row);
+      });
+    }
     // Wording for some care types only, e.g. data-only="housekeeping pet-care" ("Looking for housekeepers in…")
     function listed(el, attr) { return el.getAttribute(attr).split(" ").indexOf(v) > -1; }
     document.querySelectorAll("[data-only]").forEach(function (el) { el.hidden = !listed(el, "data-only"); });
@@ -326,7 +381,9 @@
 
     // "Step 2 of 6": care.com shows it in the pet care and tutoring flows. Finding matches and the welcome screen aren't counted.
     if (counter) {
-      var counted = list.filter(function (s) { return !/\/(matching|phone|plans|done)$/.test(s); });
+      var counted = list.filter(function (s) {
+        return !/\/(matching|phone|plans|done)$/.test(s) && (JOB[v] || []).indexOf(s.split("/").pop()) < 0;
+      });
       var n = counted.indexOf(id);
       counter.hidden = !STEP_COUNT[v] || n < 0;
       counter.textContent = "Step " + (n + 1) + " of " + counted.length;
@@ -482,7 +539,11 @@
   //-------------------------------------------------------//
   document.querySelectorAll("[data-step-form]").forEach(function (form) {
     var section = form.closest("[data-step]");
-    form.addEventListener("input", function () { refresh(section); });
+    form.addEventListener("input", function (e) {
+      // A shown error goes away as soon as the field is fixed, not only on leaving it
+      if (e.target.getAttribute && e.target.getAttribute("aria-invalid") === "true") showFieldError(e.target);
+      refresh(section);
+    });
     form.addEventListener("change", function () { save(); refresh(section); });
     form.addEventListener("focusout", function (e) {
       if (e.target.classList && e.target.classList.contains("su-input")) showFieldError(e.target);
@@ -512,7 +573,8 @@
   document.querySelectorAll("[data-dual]").forEach(function (box) {
     var lo = box.querySelector('[name$="-min"]');
     var hi = box.querySelector('[name$="-max"]');
-    var out = document.querySelector("[data-pay-out]");
+    var out = box.previousElementSibling.querySelector("[data-dual-out]");
+    var time = box.getAttribute("data-dual") === "time";
     function sync(e) {
       if (+lo.value > +hi.value - 1) {
         if (e && e.target === hi) hi.value = +lo.value + 1; else lo.value = +hi.value - 1;
@@ -520,10 +582,11 @@
       var span = +lo.max - +lo.min;
       box.style.setProperty("--lo", ((lo.value - lo.min) / span) * 100 + "%");
       box.style.setProperty("--hi", ((hi.value - lo.min) / span) * 100 + "%");
-      var top = +hi.value >= +hi.max ? "+" : "";
-      if (out) out.textContent = "$" + lo.value + "–$" + hi.value + top;
-      lo.setAttribute("aria-valuetext", "$" + lo.value + " an hour");
-      hi.setAttribute("aria-valuetext", "$" + hi.value + top + " an hour");
+      var a = time ? clock(+lo.value) : "$" + lo.value;
+      var b = time ? clock(+hi.value) : "$" + hi.value + (+hi.value >= +hi.max ? "+" : "");
+      out.textContent = a + "–" + b;
+      lo.setAttribute("aria-valuetext", time ? a : a + " an hour");
+      hi.setAttribute("aria-valuetext", time ? b : b + " an hour");
     }
     box.addEventListener("input", sync);
     box.sync = sync;
@@ -536,7 +599,37 @@
     out.count = count;
   });
 
+  // data-show-if="pc-type=One time": shown only while that answer is picked
+  function showIfs() {
+    document.querySelectorAll("[data-show-if]").forEach(function (el) {
+      var rule = el.getAttribute("data-show-if").split("=");
+      var on = document.querySelector('[name="' + rule[0] + '"]:checked');
+      el.hidden = !on || on.value !== rule[1];
+    });
+  }
+  document.addEventListener("change", function (e) { if (e.target.type === "radio") showIfs(); });
+
+  // "Add specific times instead": swap the times-of-day chips for a time slider
+  var specificBtn = document.querySelector("[data-specific-toggle]");
+  function showSpecific(on) {
+    document.querySelector("[data-specific-flag]").checked = on;
+    document.querySelector("[data-specific]").hidden = !on;
+    document.querySelector("[data-times]").hidden = on;
+    specificBtn.setAttribute("aria-expanded", on ? "true" : "false");
+    specificBtn.textContent = on ? "Pick times of day instead" : "Add specific times instead";
+  }
+  if (specificBtn) {
+    specificBtn.addEventListener("click", function () {
+      var on = !document.querySelector("[data-specific-flag]").checked;
+      showSpecific(on);
+      if (on) document.querySelectorAll("[data-times] input").forEach(function (c) { c.checked = false; });
+      save();
+    });
+  }
+
   restore();
+  showIfs();
+  if (specificBtn) showSpecific(document.querySelector("[data-specific-flag]").checked);
   document.querySelectorAll("[data-dual]").forEach(function (b) { b.sync(); });
   document.querySelectorAll("[data-count-of]").forEach(function (o) { o.count(); });
   renumberKids();
@@ -544,7 +637,7 @@
   render();
 
   var tour = document.querySelector("[data-tour]");
-  if (tour && vertical() === "housekeeping" && !load()["tour-seen"] && tour.showModal) {
+  if (tour && jobFacts(vertical(), load()) && !load()["tour-seen"] && tour.showModal) {
     var slides = tour.querySelectorAll("[data-slide]");
     var dots = tour.querySelectorAll(".su-tour-dots span");
     var next = tour.querySelector("[data-tour-next]");

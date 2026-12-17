@@ -43,14 +43,12 @@
         <section class="su-step" data-step="housekeeping/pay" aria-labelledby="t-housekeeping-pay">
           <div class="su-card"><form class="su-form" data-step-form novalidate>
 <hgroup class="su-head"><h2 id="t-housekeeping-pay" class="su-title" tabindex="-1">What would you like to pay?</h2><p class="su-sub">Set an hourly range. You can change it later.</p></hgroup>
-<div class="su-body">
-<p class="su-pay" aria-live="polite"><span data-pay-out>$18–$28</span> <span class="su-pay-unit">an hour</span></p>
-<div class="su-dual" data-dual>
+<div class="su-body"><p class="su-pay" aria-live="polite"><span data-dual-out></span> <span class="su-pay-unit">/ hr</span></p>
+<div class="su-dual" data-dual="money">
 <label class="sr-only" for="hk-pay-min">Lowest hourly pay</label><input id="hk-pay-min" type="range" name="hk-pay-min" min="10" max="60" step="1" value="18">
 <label class="sr-only" for="hk-pay-max">Highest hourly pay</label><input id="hk-pay-max" type="range" name="hk-pay-max" min="10" max="60" step="1" value="28">
 </div>
-<p class="su-dual-scale" aria-hidden="true"><span>$10</span><span>$60+</span></p>
-</div>
+<p class="su-dual-scale" aria-hidden="true"><span>$10</span><span>$60+</span></p></div>
 <div class="su-actions"><button type="button" class="su-btn su-btn-text" data-back>Back</button><button type="submit" class="su-btn su-btn-primary" disabled>Next</button></div>
 </form></div>
         </section>

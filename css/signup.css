@@ -1153,7 +1153,7 @@
 .su-dual-scale {
   display: flex;
   justify-content: space-between;
-  margin: -16px 0 0;
+  margin: 4px 0 0;
   font-size: 13px;
   color: var(--sys-on-surface-variant);
 }
@@ -1355,3 +1355,56 @@
 }
 
 .su-tour { margin: auto; }
+
+/* Recurring / One time switch */
+.su-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--sys-surface-container-highest);
+}
+
+.su-seg label { display: block; cursor: pointer; }
+
+.su-seg span {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  color: var(--sys-on-surface-variant);
+  transition: background-color 0.2s var(--ease-standard), color 0.2s var(--ease-standard);
+}
+
+.su-seg input:checked + span { color: var(--sys-on-primary); background: var(--sys-primary); }
+.su-seg input:focus-visible + span { outline: 3px solid var(--sys-focus-ring); outline-offset: 2px; }
+
+.su-pay-time { font-size: 22px; line-height: 28px; }
+.su-check-gap { margin-top: 20px; }
+
+/* Which days? */
+.su-chips-days { gap: 8px; }
+.su-chip-day { justify-content: center; min-width: 52px; padding: 0 12px; }
+.su-chip-day .su-chip-check { display: none; }
+
+.su-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sys-primary);
+  text-decoration: underline;
+  background: none;
+  cursor: pointer;
+}
+
+.su-link:focus-visible { outline: 3px solid var(--sys-focus-ring); outline-offset: 2px; border-radius: 4px; }
+
+.su-body > .su-dual-scale { margin-top: -16px; } /* the body gap already spaces it */
+.su-group .su-pay { margin: 4px 0 8px; }

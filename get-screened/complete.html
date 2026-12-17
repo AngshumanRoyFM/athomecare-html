@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><!--
+  AtHomeCare caregiver screening: step "complete".
+  Phones follow the app's background-check screens; desktop adds a photo and safety panel beside the step.
+  Styles: css/style.css (tokens), css/signup.css (fields, buttons), css/screening.css (this flow's layout).
+  js/screening.js checks each step and links it to the next. Date of birth and SSN are never stored, and nothing is sent anywhere yet.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/signup.css">
+  <link rel="stylesheet" href="../css/screening.css">
+  <meta name="theme-color" content="#f2f7f3">
+  <title>Profile complete · AtHomeCare</title>
+  <meta name="description" content="Get screened on AtHomeCare: a quick background check so Denver families can hire you with confidence.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../images/athomecare-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Outfit:wght@600;800&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&amp;display=swap">
+  <script src="../js/screening.js" defer></script>
+</head>
+
+<body class="su-page sc-page sc-bare" data-page="complete">
+  <header class="su-header">
+    <div class="su-header-inner">
+      <span class="sc-back" aria-hidden="true"></span>
+      <a class="su-logo" aria-label="AtHomeCare home" href="../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+    </div>
+  </header>
+
+  <main class="sc-main">
+    <div class="sc-shell sc-solo">
+
+      <!-- ================= complete ================= -->
+      <section class="sc-panel" aria-labelledby="t-complete">
+        <div class="sc-form sc-done">
+          <div class="sc-done-body">
+          <svg class="sc-art" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+            <g transform="rotate(-8 80 80)">
+              <rect class="sc-art-card" x="30" y="22" width="100" height="120" rx="14"/>
+              <circle class="sc-art-face" cx="80" cy="66" r="24"/>
+              <path class="sc-art-face" d="M46 112c4-14 18-22 34-22s30 8 34 22z"/>
+              <path class="sc-art-heart" d="M50 128c-6-4-9-7-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4-3 7-9 11z"/>
+              <path class="sc-art-line" d="M68 120h44M68 130h32" fill="none" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+            <h1 id="t-complete" class="sc-title" tabindex="-1">Your profile is complete!</h1>
+            <p class="sc-lede">You’re on your way to finding new jobs!</p>
+          </div>
+          <div class="su-actions"><a class="su-btn su-btn-primary" href="reviews.html">OK</a></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+
+</html>

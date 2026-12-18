@@ -21,12 +21,16 @@
     "pet-care": ["when", "pets", "service", "location"],
     "tutoring": ["level", "when", "subjects", "location", "format"]
   };
-  // After the account: an optional phone number, the job post (housekeeping so far), then plans and the welcome page
+  // After the account: an optional phone number (not for housekeeping, pet care or tutoring, as on care.com), the job post, then plans and the welcome page
   var ENDING = ["matching", "email", "account", "phone"];
-  // Each care type has its own job questions (as care.com does); "days" is skipped for one-time pet care
+  // Each care type has its own job questions (as care.com does)
   var JOB = {
-    "housekeeping": ["often", "start", "extras", "pay", "notes"],
-    "pet-care": ["schedule", "days", "pay", "notes"]
+    // care.com's /app/job/hk/day-one: intro, schedule-recurring, details, pay, last-step
+    "housekeeping": ["day-one", "schedule-recurring", "details", "pay", "last-step"],
+    // care.com's /app/job/pc/day-one: day-one (when, and which days if recurring), pay
+    "pet-care": ["day-one", "pay"],
+    // care.com's /app/job/tu/day-one: intro, when-do-you-need-care, pay, goals, last-step
+    "tutoring": ["day-one", "schedule", "pay", "goals", "last-step"]
   };
   var CLOSING = ["plans", "done"];
   var PREFIX = { "child-care": "cc", "senior-care": "sc", "adult-care": "ac", "housekeeping": "hk", "pet-care": "pc", "tutoring": "tu" };
@@ -115,7 +119,8 @@
       list.push(v + "/" + s);
     });
     ENDING.concat(JOB[v] || [], CLOSING).forEach(function (s) {
-      if (v === "pet-care" && s === "days" && answer("pc-type") === "One time") return;
+      // Housekeeping, pet care and tutoring go straight from the account to the job post
+      if ((v === "housekeeping" || v === "pet-care" || v === "tutoring") && s === "phone") return;
       list.push(v + "/" + s);
     });
     return list;
@@ -140,8 +145,9 @@
     "pet-care/when": "pc-when", "pet-care/service": "pc-service", "pet-care/location": "pc-zip",
     "tutoring/level": "tu-level", "tutoring/when": "tu-when", "tutoring/subjects": "tu-subjects",
     "tutoring/location": "tu-zip", "tutoring/format": "tu-format",
-    "housekeeping/often": "hk-often", "housekeeping/start": "hk-start", "housekeeping/extras": "hk-supplies", "housekeeping/pay": "hk-pay-min",
-    "pet-care/schedule": "pc-start", "pet-care/pay": "pc-pay-min"
+    "housekeeping/schedule-recurring": "hk-start", "housekeeping/details": "hk-supplies", "housekeeping/pay": "hk-pay-min",
+    "pet-care/day-one": "pc-start", "pet-care/pay": "pc-pay-min",
+    "tutoring/schedule": "tu-start", "tutoring/pay": "tu-pay-min", "tutoring/goals": "tu-goals"
   };
 
   function answered(id, data) {
@@ -282,7 +288,10 @@
 
   // What the welcome page lists about the posted job, or null if this care type has no job post (yet)
   function jobFacts(v, d) {
-    if (!JOB[v] || !answered(v + "/" + JOB[v][0], d)) return null;
+    if (!JOB[v]) return null;
+    // Posted once its first real question is answered (tutoring's day-one page is only an intro)
+    var first = JOB[v].filter(function (s) { return NEEDS[v + "/" + s]; })[0];
+    if (!answered(v + "/" + first, d)) return null;
     var list = (d[PREFIX[v] + "-extras"] || []);
     if (v === "housekeeping") return [
       ["How often", d["hk-often"] || "Not set"],
@@ -290,6 +299,19 @@
       ["Pay", d["hk-pay-min"] ? money(d["hk-pay-min"], d["hk-pay-max"]) : "Not set"],
       ["Extras", list.join(", ") || "None"]
     ];
+    if (v === "tutoring") {
+      var one = d["tu-type"] === "One time";
+      var times = one ? clock(+d["tu-time-min"]) + "–" + clock(+d["tu-time-max"])
+        : [(d["tu-days"] || []).join(", "), (d["tu-times"] || []).join(", ")].filter(Boolean).join(" · ") || "Flexible";
+      return [
+        ["Schedule", one ? "One time" : "Recurring"],
+        ["Starts", startText(d["tu-start"], !one && d["tu-flexible"])],
+        [one ? "Time" : "Days and times", times],
+        ["Subjects", (d["tu-subjects"] || []).join(", ") || "Not set"],
+        ["Goals", (d["tu-goals"] || []).join(", ") || "Not set"],
+        ["Pay", d["tu-pay-min"] ? money(d["tu-pay-min"], d["tu-pay-max"], +d["tu-pay-max"] >= 75) : "Not set"]
+      ];
+    }
     var once = d["pc-type"] === "One time";
     var when = once ? clock(+d["pc-time-min"]) + "–" + clock(+d["pc-time-max"])
       : [(d["pc-days"] || []).join(", "), d["pc-specific"] ? clock(+d["pc-hours-min"]) + "–" + clock(+d["pc-hours-max"]) : (d["pc-times"] || []).join(", ")]
@@ -336,8 +358,33 @@
       if (values[key] !== undefined) el.textContent = values[key];
     });
     document.querySelectorAll("[data-fill-href]").forEach(function (a) {
-      a.setAttribute("href", ROOT + "find%20care/" + (v || "child-care") + ".html");
+      a.setAttribute("href", browseUrl(v, data));
     });
+  }
+
+  // "Browse tutors" (welcome page) opens search/index.html for the care types it has, with the job's
+  // ZIP code, first subject and pay range, as care.com's link does (?vertical=TUTORING&zipcode=…&subjects=ART&minPayRate=…).
+  // Care types search doesn't have yet (housekeeping, pet care) keep their "find care" page.
+  var SEARCH_VERTICAL = { "child-care": "CHILD_CARE", "adult-care": "ADULT_CARE", "senior-care": "SENIOR_CARE", "tutoring": "TUTORING" };
+  // Sign-up's subject names -> search's (care.com's) subject codes
+  var SUBJECT_CODE = {
+    "art": "ART", "business": "BUSINESS", "computers": "TECHNOLOGY", "dance": "DANCE", "english": "ENGLISH",
+    "foreign language": "FOREIGN_LANGUAGE", "math": "MATH", "music & drama": "MUSIC_DRAMA", "musical instruments": "MUSICAL_INSTRUMENTS",
+    "science": "SCIENCE", "special education": "SPECIAL_EDUCATION", "sports & fitness": "SPORTS_FITNESS", "test prep": "TEST_PREP"
+  };
+
+  function browseUrl(v, d) {
+    if (!SEARCH_VERTICAL[v]) return ROOT + "find%20care/" + (v || "child-care") + ".html";
+    var q = ["vertical=" + SEARCH_VERTICAL[v]];
+    var zip = d[PREFIX[v] + "-zip"];
+    if (zip) q.push("zipcode=" + zip);
+    if (v === "tutoring") {
+      var code = (d["tu-subjects"] || []).map(function (s) { return SUBJECT_CODE[s.toLowerCase()]; }).filter(Boolean)[0];
+      if (code) q.push("subjects=" + code);
+      // The pay step tops out at "$75+": leave the search's upper end open (its top is $150+)
+      if (d["tu-pay-min"]) q.push("minPayRate=" + d["tu-pay-min"], "maxPayRate=" + (+d["tu-pay-max"] >= 75 ? 150 : d["tu-pay-max"]));
+    }
+    return ROOT + "search/index.html?" + q.join("&");
   }
 
   // The id of this page's step in the flow: care-type pages are "housekeeping/size",

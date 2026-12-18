@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><!--
+  AtHomeCare sign-up, "I need a caregiver": step "tutoring/schedule".
+  Steps follow care.com's get-started flow; the look follows the AtHomeCare app's /get-started.
+  js/signup.js keeps the answers for this browser tab and links each step to the next.
+  Nothing is sent anywhere yet: the account step only shows the welcome screen.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/signup.css">
+  <meta name="theme-color" content="#f2f7f3">
+  <title>When do you need tutoring? · AtHomeCare</title>
+  <meta name="description" content="Join AtHomeCare free and find trusted child care, senior care, adult care, housekeepers, pet care and tutors near you.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../images/athomecare-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Outfit:wght@600;800&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&amp;display=swap">
+  <script src="../../js/signup.js" defer></script>
+</head>
+
+<body class="su-page" data-page="tutoring/schedule" data-root="../../">
+  <header class="su-header">
+    <div class="su-header-inner">
+      <a class="su-logo" aria-label="AtHomeCare home" href="../../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+      <p class="su-step-count" data-step-count hidden></p>
+      <a class="su-close" href="../../landing.html" aria-label="Close" title="Close"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+    </div>
+    <div class="su-progress" role="progressbar" aria-label="Sign-up progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4">
+      <div class="su-progress-bar" data-progress></div>
+    </div>
+  </header>
+
+  <main class="su-main">
+    <h1 class="sr-only">Join AtHomeCare</h1>
+    <noscript><p class="su-sub">Sign-up needs JavaScript. Please turn it on and reload the page.</p></noscript>
+
+        <!-- ================= tutoring/schedule ================= -->
+        <section class="su-step" data-step="tutoring/schedule" aria-labelledby="t-tutoring-schedule">
+          <div class="su-card"><form class="su-form" data-step-form novalidate>
+<p class="su-banner su-banner-info" role="note"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>A few questions about the job help the right tutors find you.</span></p>
+<hgroup class="su-head"><h2 id="t-tutoring-schedule" class="su-title" tabindex="-1">When do you need tutoring?</h2></hgroup>
+<div class="su-body">
+<div class="su-seg" role="radiogroup" aria-label="How often"><label><input class="sr-only" type="radio" name="tu-type" value="Recurring" required checked><span>Recurring</span></label><label><input class="sr-only" type="radio" name="tu-type" value="One time" required><span>One time</span></label></div>
+<div><div class="su-field"><input id="tu-start" class="su-input" type="date" name="tu-start" required data-date aria-describedby="tu-start-err"><label class="su-field-label" for="tu-start">Estimated start date</label></div>
+<p id="tu-start-err" class="su-error" hidden>Pick today or a later date.</p></div>
+<label class="su-check" data-show-if="tu-type=Recurring"><input type="checkbox" name="tu-flexible" value="yes">My start date is flexible</label>
+<fieldset class="su-group" data-show-if="tu-type=Recurring"><legend class="su-legend">Which days and times? (optional)</legend>
+<ul class="su-chips su-chips-days" aria-label="Days"><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="tu-days" value="Sun"><span aria-hidden="true">Sun</span><span class="sr-only">Sunday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="tu-days" value="Mon"><span aria-hidden="true">Mon</span><span class="sr-only">Monday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="tu-days" value="Tue"><span aria-hidden="true">Tue</span><span class="sr-only">Tuesday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="tu-days" value="Wed"><span aria-hidden="true">Wed</span><span class="sr-only">Wednesday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="tu-days" value="Thu"><span aria-hidden="true">Thu</span><span class="sr-only">Thursday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="tu-days" value="Fri"><span aria-hidden="true">Fri</span><span class="sr-only">Friday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="tu-days" value="Sat"><span aria-hidden="true">Sat</span><span class="sr-only">Saturday</span></label></li></ul>
+<ul class="su-chips" aria-label="Times of day"><li><label class="su-chip"><input class="sr-only" type="checkbox" name="tu-times" value="Mornings"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Mornings</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="tu-times" value="Afternoons"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Afternoons</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="tu-times" value="Evenings"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Evenings</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="tu-times" value="Weekends"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Weekends</label></li></ul>
+</fieldset>
+<fieldset class="su-group" data-show-if="tu-type=One time" hidden><legend class="su-legend">Time</legend>
+<p class="su-pay su-pay-time" aria-live="polite"><span data-dual-out></span></p>
+<div class="su-dual" data-dual="time">
+<label class="sr-only" for="tu-time-min">Start time</label><input id="tu-time-min" type="range" name="tu-time-min" min="0" max="48" step="1" value="30">
+<label class="sr-only" for="tu-time-max">End time</label><input id="tu-time-max" type="range" name="tu-time-max" min="0" max="48" step="1" value="34">
+</div>
+<p class="su-dual-scale" aria-hidden="true"><span>12 AM</span><span>12 PM</span><span>12 AM</span></p>
+</fieldset>
+</div>
+<div class="su-actions"><button type="button" class="su-btn su-btn-text" data-back>Back</button><button type="submit" class="su-btn su-btn-primary" disabled>Next</button></div>
+</form></div>
+        </section>
+  </main>
+</body>
+
+</html>

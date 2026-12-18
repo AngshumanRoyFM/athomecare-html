@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light"><!--
-  AtHomeCare sign-up, "I need a caregiver": step "housekeeping/start".
+  AtHomeCare sign-up, "I need a caregiver": step "housekeeping/last-step".
   Steps follow care.com's get-started flow; the look follows the AtHomeCare app's /get-started.
   js/signup.js keeps the answers for this browser tab and links each step to the next.
   Nothing is sent anywhere yet: the account step only shows the welcome screen.
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/signup.css">
   <meta name="theme-color" content="#f2f7f3">
-  <title>When do you need housekeeping? · AtHomeCare</title>
+  <title>Last step: what else should housekeepers know? · AtHomeCare</title>
   <meta name="description" content="Join AtHomeCare free and find trusted child care, senior care, adult care, housekeepers, pet care and tutors near you.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../images/athomecare-icon.svg">
@@ -23,7 +23,7 @@
   <script src="../../js/signup.js" defer></script>
 </head>
 
-<body class="su-page" data-page="housekeeping/start" data-root="../../">
+<body class="su-page" data-page="housekeeping/last-step" data-root="../../">
   <header class="su-header">
     <div class="su-header-inner">
       <a class="su-logo" aria-label="AtHomeCare home" href="../../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
@@ -39,16 +39,17 @@
     <h1 class="sr-only">Join AtHomeCare</h1>
     <noscript><p class="su-sub">Sign-up needs JavaScript. Please turn it on and reload the page.</p></noscript>
 
-        <!-- ================= housekeeping/start ================= -->
-        <section class="su-step" data-step="housekeeping/start" aria-labelledby="t-housekeeping-start">
+        <!-- ================= housekeeping/last-step ================= -->
+        <section class="su-step" data-step="housekeeping/last-step" aria-labelledby="t-housekeeping-last-step">
           <div class="su-card"><form class="su-form" data-step-form novalidate>
-<hgroup class="su-head"><h2 id="t-housekeeping-start" class="su-title" tabindex="-1">When do you need housekeeping?</h2></hgroup>
+<hgroup class="su-head"><h2 id="t-housekeeping-last-step" class="su-title" tabindex="-1">Last step: what else should housekeepers know?</h2><p class="su-sub">Optional. Anything that helps them understand the job.</p></hgroup>
 <div class="su-body">
-<div><div class="su-field"><input id="hk-start" class="su-input" type="date" name="hk-start" required data-date aria-describedby="hk-start-err"><label class="su-field-label" for="hk-start">Start date</label></div>
-<p id="hk-start-err" class="su-error" hidden>Pick today or a later date.</p></div>
-<label class="su-check"><input type="checkbox" name="hk-flexible" value="yes">My start date is flexible</label>
+<div><label class="sr-only" for="hk-notes">Notes for housekeepers</label>
+<textarea id="hk-notes" class="su-input su-textarea" name="hk-notes" rows="5" maxlength="850" placeholder="For example: two cats, hardwood floors, please use the side door." aria-describedby="hk-notes-count"></textarea>
+<p id="hk-notes-count" class="su-field-help su-count" data-count-of="hk-notes">0/850</p></div>
+<details class="su-tips"><summary><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Need some tips?</summary><ul><li>Pets, allergies or rooms to skip</li><li>Floor types and surfaces that need care</li><li>How to get in, and where to park</li></ul></details>
 </div>
-<div class="su-actions"><button type="button" class="su-btn su-btn-text" data-back>Back</button><button type="submit" class="su-btn su-btn-primary" disabled>Next</button></div>
+<div class="su-actions"><button type="button" class="su-btn su-btn-text" data-back>Back</button><button type="submit" class="su-btn su-btn-primary" disabled>Post my job</button></div>
 </form></div>
         </section>
   </main>

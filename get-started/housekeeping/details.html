@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light"><!--
-  AtHomeCare sign-up, "I need a caregiver": step "housekeeping/extras".
+  AtHomeCare sign-up, "I need a caregiver": step "housekeeping/details".
   Steps follow care.com's get-started flow; the look follows the AtHomeCare app's /get-started.
   js/signup.js keeps the answers for this browser tab and links each step to the next.
   Nothing is sent anywhere yet: the account step only shows the welcome screen.
@@ -23,7 +23,7 @@
   <script src="../../js/signup.js" defer></script>
 </head>
 
-<body class="su-page" data-page="housekeeping/extras" data-root="../../">
+<body class="su-page" data-page="housekeeping/details" data-root="../../">
   <header class="su-header">
     <div class="su-header-inner">
       <a class="su-logo" aria-label="AtHomeCare home" href="../../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
@@ -39,10 +39,10 @@
     <h1 class="sr-only">Join AtHomeCare</h1>
     <noscript><p class="su-sub">Sign-up needs JavaScript. Please turn it on and reload the page.</p></noscript>
 
-        <!-- ================= housekeeping/extras ================= -->
-        <section class="su-step" data-step="housekeeping/extras" aria-labelledby="t-housekeeping-extras">
+        <!-- ================= housekeeping/details ================= -->
+        <section class="su-step" data-step="housekeeping/details" aria-labelledby="t-housekeeping-details">
           <div class="su-card"><form class="su-form" data-step-form novalidate>
-<hgroup class="su-head"><h2 id="t-housekeeping-extras" class="su-title" tabindex="-1">What else needs attention?</h2><p class="su-sub">Optional. Pick any extras.</p></hgroup>
+<hgroup class="su-head"><h2 id="t-housekeeping-details" class="su-title" tabindex="-1">What else needs attention?</h2><p class="su-sub">Optional. Pick any extras.</p></hgroup>
 <div class="su-body">
 <ul class="su-chips" aria-label="Extra tasks"><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-extras" value="Fridge cleaning"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Fridge cleaning</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-extras" value="Oven cleaning"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Oven cleaning</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-extras" value="Window washing"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Window washing</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-extras" value="Carpet cleaning"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Carpet cleaning</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-extras" value="Organization"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Organization</label></li></ul>
 <fieldset class="su-group"><legend class="su-legend">Will you provide the cleaning supplies?</legend>

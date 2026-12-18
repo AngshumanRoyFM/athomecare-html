@@ -21,10 +21,12 @@
     "pet-care": ["when", "pets", "service", "location"],
     "tutoring": ["level", "when", "subjects", "location", "format"]
   };
-  // After the account: an optional phone number (not for housekeeping, pet care or tutoring, as on care.com), the job post, then plans and the welcome page
+  // After the account: an optional phone number (not for child care, housekeeping, pet care or tutoring, as on care.com), the job post, then plans and the welcome page
   var ENDING = ["matching", "email", "account", "phone"];
   // Each care type has its own job questions (as care.com does)
   var JOB = {
+    // care.com's /app/job/cc: intro, when-do-you-need-care, pay, help-type, ideal-qualities, job-description
+    "child-care": ["job", "when-do-you-need-care", "pay", "help-type", "ideal-qualities", "job-description"],
     // care.com's /app/job/hk/day-one: intro, schedule-recurring, details, pay, last-step
     "housekeeping": ["day-one", "schedule-recurring", "details", "pay", "last-step"],
     // care.com's /app/job/pc/day-one: day-one (when, and which days if recurring), pay
@@ -33,6 +35,7 @@
     "tutoring": ["day-one", "schedule", "pay", "goals", "last-step"]
   };
   var CLOSING = ["plans", "done"];
+  var NO_PHONE = { "child-care": true, "housekeeping": true, "pet-care": true, "tutoring": true };
   var PREFIX = { "child-care": "cc", "senior-care": "sc", "adult-care": "ac", "housekeeping": "hk", "pet-care": "pc", "tutoring": "tu" };
   var NOUN = {
     "child-care": "caregivers", "senior-care": "senior caregivers", "adult-care": "caregivers",
@@ -119,8 +122,8 @@
       list.push(v + "/" + s);
     });
     ENDING.concat(JOB[v] || [], CLOSING).forEach(function (s) {
-      // Housekeeping, pet care and tutoring go straight from the account to the job post
-      if ((v === "housekeeping" || v === "pet-care" || v === "tutoring") && s === "phone") return;
+      // These go straight from the account to the job post, as on care.com
+      if (NO_PHONE[v] && s === "phone") return;
       list.push(v + "/" + s);
     });
     return list;
@@ -146,6 +149,7 @@
     "tutoring/level": "tu-level", "tutoring/when": "tu-when", "tutoring/subjects": "tu-subjects",
     "tutoring/location": "tu-zip", "tutoring/format": "tu-format",
     "housekeeping/schedule-recurring": "hk-start", "housekeeping/details": "hk-supplies", "housekeeping/pay": "hk-pay-min",
+    "child-care/when-do-you-need-care": "cc-start", "child-care/pay": "cc-pay-min", "child-care/help-type": "cc-help",
     "pet-care/day-one": "pc-start", "pet-care/pay": "pc-pay-min",
     "tutoring/schedule": "tu-start", "tutoring/pay": "tu-pay-min", "tutoring/goals": "tu-goals"
   };
@@ -312,16 +316,23 @@
         ["Pay", d["tu-pay-min"] ? money(d["tu-pay-min"], d["tu-pay-max"], +d["tu-pay-max"] >= 75) : "Not set"]
       ];
     }
-    var once = d["pc-type"] === "One time";
-    var when = once ? clock(+d["pc-time-min"]) + "–" + clock(+d["pc-time-max"])
-      : [(d["pc-days"] || []).join(", "), d["pc-specific"] ? clock(+d["pc-hours-min"]) + "–" + clock(+d["pc-hours-max"]) : (d["pc-times"] || []).join(", ")]
+    // Child care and pet care: the same schedule page (Recurring / One time), with their own prefix
+    var k = PREFIX[v] + "-", top = v === "child-care" ? 60 : 50;
+    var once = d[k + "type"] === "One time";
+    var when = once ? clock(+d[k + "time-min"]) + "–" + clock(+d[k + "time-max"])
+      : [(d[k + "days"] || []).join(", "), d[k + "specific"] ? clock(+d[k + "hours-min"]) + "–" + clock(+d[k + "hours-max"]) : (d[k + "times"] || []).join(", ")]
         .filter(Boolean).join(" · ") || "Flexible";
-    return [
+    var facts = [
       ["Schedule", once ? "One time" : "Recurring"],
-      ["Dates", startText(d["pc-start"], !once && d["pc-flexible"]) + (d["pc-end"] ? " to " + startText(d["pc-end"]) : "")],
-      [once ? "Time" : "Days and times", when + ((once ? d["pc-vary"] : d["pc-vary-days"]) ? " (may vary)" : "")],
-      ["Pay", d["pc-pay-min"] ? money(d["pc-pay-min"], d["pc-pay-max"], +d["pc-pay-max"] >= 50) : "Not set"]
+      ["Dates", startText(d[k + "start"], !once && d[k + "flexible"]) + (d[k + "end"] ? " to " + startText(d[k + "end"]) : "")],
+      [once ? "Time" : "Days and times", when + ((once ? d[k + "vary"] : d[k + "vary-days"]) ? " (may vary)" : "")],
+      ["Pay", d[k + "pay-min"] ? money(d[k + "pay-min"], d[k + "pay-max"], +d[k + "pay-max"] >= top) : "Not set"]
     ];
+    if (v === "child-care") facts.push(
+      ["Help with", (d["cc-help"] || []).join(", ") || "Not set"],
+      ["Qualities", (d["cc-qualities"] || []).join(", ") || "Any"]
+    );
+    return facts;
   }
 
   function fill(v) {

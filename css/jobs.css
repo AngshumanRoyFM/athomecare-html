@@ -1,0 +1,900 @@
+/* =====================================================================
+   AtHomeCare: Jobs, after care.com's /app/job pages
+   - jobs/posts.html (/app/job/posts): "Jobs" title with Add new, Current / Previous tabs,
+     the current job (or "Select job:") with its applicants card, and the closed jobs.
+   - jobs/job.html: one job, its sections, Edit job, Close or pause job.
+   - jobs/index.html (/app/job): a card per care type with its caregiver links.
+   - jobs/hk/, jobs/pc/, jobs/specifics.html, jobs/almost-there.html: the job-post steps.
+     They use css/signup.css (.su-*); the .pj-* rules below add what those steps need beyond it.
+   The list and job pages also load search.css (app header, bottom navigation, .sp-btn buttons, toast).
+   ===================================================================== */
+
+/* ===== Page ===== */
+.mj-main {
+  max-width: 880px;
+  padding-top: 48px;
+}
+
+:where(.mj-main) h1,
+:where(.mj-main) h2,
+:where(.mj-main) p { margin: 0; }
+
+/* style.css pads the landing page's sections (main > section:not(:first-child)); the tab panels are sections too */
+.mj-main > .mj-panel { padding: 0; }
+
+/* ===== Title row ===== */
+.mj-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+
+.mj-title {
+  font-family: var(--font-family-display);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 2.75rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-sub {
+  margin-top: 8px;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-post { flex-shrink: 0; }
+
+/* ===== Current / Previous tabs: two halves, as on care.com ===== */
+.mj-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--sys-outline-variant);
+}
+
+.mj-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--sys-on-surface-variant);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mj-tab:hover {
+  color: var(--sys-on-surface);
+  background: color-mix(in srgb, var(--sys-on-surface) 6%, transparent);
+}
+
+.mj-tab:focus-visible {
+  outline: 3px solid var(--sys-focus-ring);
+  outline-offset: -3px;
+}
+
+.mj-tab[aria-selected="true"] { color: var(--sys-on-surface); }
+
+.mj-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 9999px 9999px 0 0;
+  background: var(--sys-primary);
+}
+
+.mj-tab-count {
+  min-width: 24px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--sys-on-primary-container);
+  background: var(--sys-primary-container);
+}
+
+/* ===== The current job: its name (or "Select job:"), start date, View or edit job ===== */
+.mj-job-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.mj-job-name {
+  min-width: 0;
+  font-family: var(--font-family-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-select-row {
+  display: flex;
+  flex: 1 1 360px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mj-select-label {
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-select-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 440px;
+}
+
+.mj-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 16px;
+  border: 1px solid var(--sys-outline);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  color: var(--sys-on-surface);
+  background: var(--sys-surface);
+  appearance: none;
+  cursor: pointer;
+}
+
+.mj-select:focus-visible {
+  outline: 3px solid var(--sys-focus-ring);
+  outline-offset: 2px;
+}
+
+.mj-select-icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  color: var(--sys-on-surface-variant);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.mj-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--sys-brand);
+}
+
+.mj-edit-link:hover { text-decoration: underline; }
+
+/* ===== Applicants card ===== */
+.mj-status-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  border-radius: 32px;
+  text-align: center;
+  background: var(--sys-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.mj-status-art img {
+  display: block;
+  width: 120px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.mj-status-title {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-status-text {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-status-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(304px, 100%);
+  margin-top: 20px;
+}
+
+/* ===== Previous: closed jobs ===== */
+.mj-prev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mj-prev {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--sys-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.mj-prev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-prev-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.mj-prev-title {
+  min-width: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-prev .sp-btn { flex-shrink: 0; }
+
+.mj-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--sys-on-surface-variant);
+  background: var(--sys-surface-container-high);
+}
+
+/* ===== Empty states ===== */
+.mj-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.mj-empty-art img {
+  display: block;
+  width: 160px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.mj-empty-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-empty-text {
+  max-width: 400px;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-empty .sp-btn { margin-top: 16px; }
+
+/* ===== One job (jobs/job.html) ===== */
+.mj-view { max-width: 720px; }
+
+.mj-view-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.mj-view-art img {
+  display: block;
+  width: 96px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.mj-view-title {
+  margin-top: 8px;
+  font-family: var(--font-family-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 2.25rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-view-start {
+  font-size: 0.9375rem;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-view-tag { margin-top: 8px; }
+
+.mj-view-sec {
+  padding: 24px 0;
+  border-top: 1px solid var(--sys-outline-variant);
+}
+
+.mj-view-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  margin-bottom: 12px;
+}
+
+.mj-view-sec-title {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-pencil { color: var(--sys-brand); }
+
+.mj-view-desc {
+  margin-bottom: 16px;
+  white-space: pre-line; /* keeps the line breaks people typed */
+  color: var(--sys-on-surface);
+}
+
+.mj-view-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mj-view-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  line-height: 1.5rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-view-items svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sys-outline-variant);
+}
+
+.mj-text-btn {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9999px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--sys-brand);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mj-text-btn:hover { background: color-mix(in srgb, var(--sys-brand) 8%, transparent); }
+
+.mj-text-btn:focus-visible {
+  outline: 3px solid var(--sys-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ===== Close or pause job ===== */
+.mj-dialog {
+  width: min(480px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: var(--sys-on-surface);
+  background: var(--sys-surface);
+  box-shadow: var(--shadow-modal);
+}
+
+.mj-dialog::backdrop { background: color-mix(in srgb, var(--sys-scrim) 40%, transparent); }
+
+.mj-dialog-form {
+  position: relative;
+  padding: 32px 24px 24px;
+  text-align: center;
+}
+
+.mj-dialog-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+}
+
+.mj-dialog-text {
+  margin: 12px 0 0;
+  line-height: 1.5rem;
+  color: var(--sys-on-surface-variant);
+}
+
+.mj-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.mj-dialog-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+/* ===== Post a job: pick a caregiver (jobs/index.html) ===== */
+.mj-pick { max-width: 1120px; }
+
+.mj-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  margin: 0 0 16px -12px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--sys-brand);
+  transition: background-color 0.2s ease;
+}
+
+.mj-back:hover { background: color-mix(in srgb, var(--sys-brand) 8%, transparent); }
+
+.mj-pick-head {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.mj-cats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mj-cat {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--sys-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.mj-cat-art {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: #fff; /* the illustrations are drawn on white, in both themes */
+}
+
+.mj-cat-art img {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+
+.mj-cat-title {
+  font-family: var(--font-family-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.75rem;
+  color: var(--sys-on-surface);
+}
+
+.mj-cat-soon {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--sys-on-surface-variant);
+}
+
+/* The caregiver links sit at the bottom of every card, so the rows line up across the grid */
+.mj-roles {
+  margin: auto 0 0;
+  padding: 12px 0 0;
+  list-style: none;
+}
+
+.mj-roles li + li { border-top: 1px solid var(--sys-outline-subtle); }
+
+.mj-role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  margin: 0 -12px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--sys-brand);
+  transition: background-color 0.2s ease;
+}
+
+.mj-role svg { flex-shrink: 0; }
+
+.mj-role:hover { background: color-mix(in srgb, var(--sys-brand) 8%, transparent); }
+
+/* ===================== Job-post steps (.pj-*, with signup.css) ===================== */
+.pj-optional {
+  font-weight: 400;
+  color: var(--sys-on-surface-variant);
+}
+
+.pj-h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  color: var(--sys-on-surface);
+}
+
+/* The specifics form: one section per question */
+.pj-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sys-outline-variant);
+}
+
+.su-body > .pj-sec:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Parts shown for one answer (e.g. Recurring) keep the section's spacing */
+.pj-sec > div[data-show-if]:not(.pj-row) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Date next to a time, or start next to end */
+.pj-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.pj-select-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sys-on-surface-variant);
+}
+
+.pj-time .su-select-wrap { display: block; }
+
+.pj-time .su-select { width: 100%; }
+
+/* Icon tiles: pet care services, dog / cat, type of pet care */
+.pj-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.pj-tiles-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.pj-tile { align-items: center; }
+
+.pj-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 4px;
+  color: var(--sys-brand);
+}
+
+.pj-more { align-self: flex-start; }
+
+/* Pets: one block per pet, then "Who needs care?" */
+.pj-pets {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pj-pet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pj-pet + .pj-pet {
+  padding-top: 24px;
+  border-top: 1px solid var(--sys-outline-variant);
+}
+
+.pj-pet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pj-who-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pj-who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--sys-outline-variant);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pj-who:has(:checked) {
+  border-color: var(--sys-primary);
+  background: color-mix(in srgb, var(--sys-primary) 6%, transparent);
+}
+
+.pj-who-icon { color: var(--sys-on-surface); }
+
+.pj-who-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pj-who-name {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--sys-on-surface);
+}
+
+.pj-who-breed {
+  font-size: 0.875rem;
+  color: var(--sys-on-surface-variant);
+}
+
+.pj-who-check {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--sys-primary);
+}
+
+.pj-edit-pets {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+}
+
+/* "Allow companies or agencies to apply" */
+.pj-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sys-outline-variant);
+  cursor: pointer;
+}
+
+.pj-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pj-switch-track {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--sys-outline);
+  border-radius: 9999px;
+  background: var(--sys-surface-container-highest);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pj-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sys-outline);
+  transform: translateY(-50%);
+  transition: left 0.2s ease, width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+.pj-switch input:checked + .pj-switch-text + .pj-switch-track {
+  border-color: var(--sys-primary);
+  background: var(--sys-primary);
+}
+
+.pj-switch input:checked + .pj-switch-text + .pj-switch-track::after {
+  left: 24px;
+  width: 22px;
+  height: 22px;
+  background: var(--sys-on-primary);
+}
+
+.pj-switch input:focus-visible + .pj-switch-text + .pj-switch-track {
+  outline: 3px solid var(--sys-focus-ring);
+  outline-offset: 2px;
+}
+
+.pj-legal {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--sys-on-surface-variant);
+}
+
+/* "Your job was posted!" / "Almost there!" */
+.pj-done-head { text-align: center; }
+
+.pj-done-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+  color: var(--sys-brand);
+}
+
+.pj-done-ask {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  color: var(--sys-on-surface);
+}
+
+.pj-area-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sys-on-surface-variant);
+}
+
+.pj-title-input { min-height: 0; }
+
+.pj-continue { align-self: center; }
+
+/* ===================== Responsive ===================== */
+@media (max-width: 1023px) {
+  .mj-main { padding-top: 32px; }
+
+  .mj-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .mj-main { padding-top: 24px; }
+
+  .mj-title {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+
+  .mj-tabs { margin-bottom: 20px; }
+
+  .mj-select-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .mj-select-wrap { max-width: none; }
+
+  .mj-status-card { padding: 32px 20px; }
+
+  .mj-prev { padding: 20px; }
+
+  .mj-prev-main {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mj-view-items { grid-template-columns: 1fr; }
+
+  .mj-view-actions .sp-btn { flex: 1 1 100%; }
+
+  .mj-pick-head { margin-bottom: 24px; }
+
+  .mj-cats { grid-template-columns: 1fr; }
+
+  .mj-cat { padding: 20px; }
+
+  .pj-tiles-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 479px) {
+  .pj-row { grid-template-columns: 1fr; }
+}

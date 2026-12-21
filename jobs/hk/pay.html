@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><!--
+  AtHomeCare: post a job (housekeeping), step "hk/pay".
+  Steps follow care.com's job post for this kind of help; the look follows the AtHomeCare sign-up.
+  js/post-job.js keeps the answers for this browser tab, links each step to the next and puts the job on jobs/posts.html.
+  Nothing is sent anywhere yet.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/signup.css">
+  <link rel="stylesheet" href="../../css/jobs.css">
+  <meta name="theme-color" content="#f2f7f3">
+  <title>What would you like to pay? · AtHomeCare</title>
+  <meta name="description" content="Post a job on AtHomeCare and hear from caregivers near you.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../images/athomecare-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Outfit:wght@600;800&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&amp;display=swap">
+  <script src="../../js/post-job.js" defer></script>
+</head>
+
+<body class="su-page pj-page" data-page="hk/pay" data-root="../../">
+  <header class="su-header">
+    <div class="su-header-inner">
+      <a class="su-logo" aria-label="AtHomeCare home" href="../../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+      <a class="su-close" href="../../jobs/posts.html" aria-label="Close" title="Close"><svg xmlns="http://www.w3.org/2200/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+    </div>
+    <div class="su-progress" role="progressbar" aria-label="Job post progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="su-progress-bar" data-progress></div>
+    </div>
+  </header>
+
+  <main class="su-main">
+    <h1 class="sr-only">Post a job</h1>
+    <noscript><p class="su-sub">Posting a job needs JavaScript. Please turn it on and reload the page.</p></noscript>
+
+    <!-- ================= hk/pay ================= -->
+    <section class="su-step" data-step="hk/pay" aria-labelledby="t-hk-pay">
+      <div class="su-card"><form class="su-form" data-step-form novalidate>
+<hgroup class="su-head"><h2 id="t-hk-pay" class="su-title" tabindex="-1">What would you like to pay?</h2><p class="su-sub">The average range in your area is $18 - $28.</p></hgroup>
+<div class="su-body">
+<p class="su-pay" aria-live="polite"><span data-dual-out></span> <span class="su-pay-unit">/ hr</span></p>
+<div class="su-dual" data-dual="money">
+<label class="sr-only" for="hk-pay-min">Lowest hourly pay</label><input id="hk-pay-min" type="range" name="hk-pay-min" min="8" max="50" step="1" value="18">
+<label class="sr-only" for="hk-pay-max">Highest hourly pay</label><input id="hk-pay-max" type="range" name="hk-pay-max" min="8" max="50" step="1" value="28">
+</div>
+<p class="su-dual-scale" aria-hidden="true"><span>$8</span><span>$50+</span></p>
+</div>
+<div class="su-actions"><button type="button" class="su-btn su-btn-text" data-back>Back</button><button type="submit" class="su-btn su-btn-primary" disabled>Next</button></div>
+</form></div>
+    </section>
+  </main>
+</body>
+
+</html>

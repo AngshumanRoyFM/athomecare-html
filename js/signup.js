@@ -6,6 +6,8 @@
  * - Answers are kept in sessionStorage for this tab only, so they carry from page to page. The password is never stored.
  * - Next stays disabled until the step is answered, then goes to the next page. Nothing is sent to a server yet.
  * - Opening a later page directly sends you back to the first step that still needs an answer.
+ * - Posting another job from My jobs (jobs/index.html links here with ?post=new&role=Housekeeper, Edit with ?post=edit&job=id):
+ *   only that care type's job questions, starting and ending at My jobs. See "Posting a job from My jobs" below.
  */
 (function () {
   "use strict";
@@ -45,6 +47,17 @@
     "child-care": "caregiver", "senior-care": "senior caregiver", "adult-care": "caregiver",
     "housekeeping": "housekeeper", "pet-care": "pet caregiver", "tutoring": "tutor"
   };
+  // The answers each job post keeps (cleared for a new post, put back for Edit). The sign-up questions before them are not.
+  var JOB_KEYS = {
+    "child-care": ["cc-type", "cc-start", "cc-end", "cc-flexible", "cc-days", "cc-times", "cc-specific", "cc-hours-min", "cc-hours-max",
+      "cc-time-min", "cc-time-max", "cc-vary", "cc-vary-days", "cc-pay-min", "cc-pay-max", "cc-help", "cc-qualities", "cc-notes"],
+    "housekeeping": ["hk-start", "hk-often", "hk-flexible", "hk-supplies", "hk-extras", "hk-pay-min", "hk-pay-max", "hk-notes"],
+    "pet-care": ["pc-type", "pc-start", "pc-end", "pc-flexible", "pc-days", "pc-times", "pc-specific", "pc-hours-min", "pc-hours-max",
+      "pc-time-min", "pc-time-max", "pc-vary", "pc-vary-days", "pc-pay-min", "pc-pay-max"],
+    "tutoring": ["tu-type", "tu-start", "tu-flexible", "tu-days", "tu-times", "tu-time-min", "tu-time-max", "tu-pay-min", "tu-pay-max", "tu-goals", "tu-notes"]
+  };
+  // Job intros ("Let's post your housekeeping job"): skipped when editing a job
+  var INTRO = { "child-care": "job", "housekeeping": "day-one", "tutoring": "day-one" };
   var STORE = "athomecare-signup";
   var MAX_KIDS = 6;
 
@@ -114,6 +127,7 @@
   function vertical() { return answer("care-type"); }
 
   function path(v) {
+    if (posting(v)) return postPath(v);
     var list = ["start", "care-type"];
     if (!v) return list;
     FLOWS[v].forEach(function (s) {
@@ -134,6 +148,9 @@
     var last = id.split("/").pop();
     var base = ROOT + "get-started/";
     if (id === "start") return base + "index.html";
+    // Posting from My jobs: Back from the first question, and where "Post my job" ends up
+    if (id === "jobs") return ROOT + "jobs/" + (post() && post().edit ? "posts.html" : "index.html");
+    if (id === "posted") return ROOT + "jobs/posts.html";
     if (ENDING_FILES[last]) return base + "account/" + ENDING_FILES[last] + ".html";
     return base + id + ".html";
   }
@@ -311,10 +328,10 @@
         ["Schedule", one ? "One time" : "Recurring"],
         ["Starts", startText(d["tu-start"], !one && d["tu-flexible"])],
         [one ? "Time" : "Days and times", times],
-        ["Subjects", (d["tu-subjects"] || []).join(", ") || "Not set"],
+        ["Subjects", (d["tu-subjects"] || []).join(", ")],
         ["Goals", (d["tu-goals"] || []).join(", ") || "Not set"],
         ["Pay", d["tu-pay-min"] ? money(d["tu-pay-min"], d["tu-pay-max"], +d["tu-pay-max"] >= 75) : "Not set"]
-      ];
+      ].filter(function (f) { return f[1]; });
     }
     // Child care and pet care: the same schedule page (Recurring / One time), with their own prefix
     var k = PREFIX[v] + "-", top = v === "child-care" ? 60 : 50;
@@ -398,6 +415,108 @@
     return ROOT + "search/index.html?" + q.join("&");
   }
 
+  //-------------------------------------------------------//
+  // My jobs (jobs/posts.html, care.com's /app/job/posts)
+  //-------------------------------------------------------//
+  // Posting a job (the last job question) adds it to the jobs list for this tab. During sign-up, posting again
+  // (after Back) replaces that care type's open job; from My jobs, a new post is a new job and Edit replaces its job.
+  // Links are kept from the site root, since jobs/ sits elsewhere.
+  var JOBS_STORE = "athomecare-jobs";
+
+  function fromRoot(url) { return url.indexOf(ROOT) === 0 ? url.slice(ROOT.length) : url; }
+
+  function loadJobs() {
+    try { return JSON.parse(sessionStorage.getItem(JOBS_STORE)) || []; } catch (e) { return []; }
+  }
+
+  function firstQuestion(v) { return JOB[v].filter(function (s) { return s !== INTRO[v]; })[0]; }
+
+  function postJob(v) {
+    var d = load();
+    var facts = jobFacts(v, d);
+    if (!facts) return;
+    var p = posting(v) ? post() : null;
+    var jobs = loadJobs();
+    var old = jobs.filter(function (j) {
+      return p ? j.id === p.edit : j.type === v && j.status === "open";
+    })[0];
+    var role = (p && p.role) || (old && old.role) || cap(NOUN_ONE[v]);
+    var zip = d[PREFIX[v] + "-zip"] || "";
+    var city = cityFor(zip);
+    var answers = {};
+    JOB_KEYS[v].forEach(function (k) { if (d[k] !== undefined) answers[k] = d[k]; });
+    var job = {
+      id: old ? old.id : v + "-" + Date.now(),
+      type: v,
+      role: role,
+      title: role + " needed " + (city ? "in " + city : zip ? "near " + zip : "near you"),
+      noun: NOUN[v],
+      posted: old ? old.posted : today(),
+      status: "open",
+      facts: facts,
+      notes: d[PREFIX[v] + "-notes"] || "",
+      answers: answers,
+      edit: fromRoot(urlFor(v + "/" + firstQuestion(v))),
+      browse: fromRoot(browseUrl(v, d))
+    };
+    var at = jobs.indexOf(old);
+    if (at > -1) jobs[at] = job; else jobs.unshift(job);
+    try { sessionStorage.setItem(JOBS_STORE, JSON.stringify(jobs)); } catch (e) { /* private mode: the list just isn't kept */ }
+  }
+
+  //-------------------------------------------------------//
+  // Posting a job from My jobs (care.com's /app/job -> /app/job/hk/details …)
+  //-------------------------------------------------------//
+  // { type: "housekeeping", role: "Housekeeper", from: the care type signed up for, edit: job id or absent }
+  var POST_STORE = "athomecare-post";
+
+  function post() {
+    try { return JSON.parse(sessionStorage.getItem(POST_STORE)); } catch (e) { return null; }
+  }
+
+  function setPost(p) {
+    try {
+      if (p) sessionStorage.setItem(POST_STORE, JSON.stringify(p)); else sessionStorage.removeItem(POST_STORE);
+    } catch (e) { /* private mode */ }
+  }
+
+  // Is this page one of the job questions of the job being posted from My jobs?
+  function posting(v) {
+    var p = post();
+    return !!(p && p.type === v && JOB[v] && JOB[v].some(function (s) { return PAGE === v + "/" + s; }));
+  }
+
+  // My jobs -> the job questions (no intro when editing) -> My jobs
+  function postPath(v) {
+    var steps = JOB[v].filter(function (s) { return !post().edit || s !== INTRO[v]; });
+    return ["jobs"].concat(steps.map(function (s) { return v + "/" + s; }), ["posted"]);
+  }
+
+  // Opened from My jobs (?post=new&role=… or ?post=edit&job=…): a fresh job, or the job's own answers back
+  function startPost(params) {
+    var v = PAGE.split("/")[0];
+    if (!JOB[v]) return;
+    var d = load();
+    var before = post();
+    var p = { type: v, role: params.get("role") || cap(NOUN_ONE[v]), from: (before && before.from) || d["care-type"] || v };
+    JOB_KEYS[v].forEach(function (k) { delete d[k]; });
+    if (params.get("post") === "edit") {
+      var job = loadJobs().filter(function (j) { return j.id === params.get("job"); })[0];
+      if (job) {
+        p.edit = job.id;
+        p.role = job.role || p.role;
+        Object.keys(job.answers || {}).forEach(function (k) { d[k] = job.answers[k]; });
+      }
+    }
+    // Signed up for another care type: use the ZIP code already given
+    if (!d[PREFIX[v] + "-zip"]) {
+      var zipKey = Object.keys(d).filter(function (k) { return /-zip$/.test(k) && d[k]; })[0];
+      if (zipKey) d[PREFIX[v] + "-zip"] = d[zipKey];
+    }
+    store(d);
+    setPost(p);
+  }
+
   // The id of this page's step in the flow: care-type pages are "housekeeping/size",
   // the shared ending is "housekeeping/email" for whichever care type was chosen.
   function currentId(v) {
@@ -415,6 +534,8 @@
     }
 
     var v = vertical();
+    // Left a job post half way (e.g. went back to sign-up): forget it
+    if (post() && !posting(v)) setPost(null);
     var id = currentId(v);
     var list = path(v);
     // Not part of this flow (e.g. senior care's help page after choosing a community): back to its first question
@@ -427,6 +548,17 @@
 
     fill(v);
     refresh(section);
+
+    // Posting from My jobs: no "Account created!", and Close goes back to My jobs
+    if (posting(v)) {
+      var editing = !!post().edit;
+      document.querySelectorAll("[data-signup-only]").forEach(function (el) { el.hidden = true; });
+      document.querySelectorAll(".su-close").forEach(function (a) { a.setAttribute("href", ROOT + "jobs/posts.html"); });
+      var h1 = document.querySelector(".su-main h1");
+      if (h1) h1.textContent = editing ? "Edit your job" : "Post a job";
+      var submit = section.querySelector('[data-step-form] button[type="submit"]');
+      if (editing && submit && list.indexOf(id) === list.length - 2) submit.textContent = "Save changes";
+    }
 
     // Before a care type is chosen, measure against the child-care path so the bar doesn't jump to the end
     var full = v ? list : path("child-care");
@@ -610,6 +742,21 @@
       e.preventDefault();
       if (!stepOk(section)) return;
       save();
+      // "Post my job": the last job question puts the job on My jobs
+      var v = vertical();
+      if (JOB[v] && PAGE === v + "/" + JOB[v][JOB[v].length - 1]) {
+        postJob(v);
+        // From My jobs: back to the care type signed up for, then to the list
+        if (posting(v)) {
+          var p = post();
+          var d = load();
+          d["care-type"] = p.from;
+          store(d);
+          setPost(null);
+          location.href = urlFor("posted") + (p.edit ? "#saved" : "#posted");
+          return;
+        }
+      }
       location.href = urlFor(neighbour(1));
     });
   });
@@ -683,6 +830,13 @@
       if (on) document.querySelectorAll("[data-times] input").forEach(function (c) { c.checked = false; });
       save();
     });
+  }
+
+  // From My jobs: start the job post, then drop ?post=… so a reload doesn't start it again
+  var params = new URLSearchParams(location.search);
+  if (params.get("post")) {
+    startPost(params);
+    history.replaceState(null, "", location.pathname);
   }
 
   restore();

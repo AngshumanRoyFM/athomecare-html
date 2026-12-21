@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><!--
+  AtHomeCare: post a job (housekeeping), step "hk/when-do-you-need-care".
+  Steps follow care.com's job post for this kind of help; the look follows the AtHomeCare sign-up.
+  js/post-job.js keeps the answers for this browser tab, links each step to the next and puts the job on jobs/posts.html.
+  Nothing is sent anywhere yet.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/signup.css">
+  <link rel="stylesheet" href="../../css/jobs.css">
+  <meta name="theme-color" content="#f2f7f3">
+  <title>How often do you need cleaning? · AtHomeCare</title>
+  <meta name="description" content="Post a job on AtHomeCare and hear from caregivers near you.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../images/athomecare-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Outfit:wght@600;800&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&amp;display=swap">
+  <script src="../../js/post-job.js" defer></script>
+</head>
+
+<body class="su-page pj-page" data-page="hk/when-do-you-need-care" data-root="../../">
+  <header class="su-header">
+    <div class="su-header-inner">
+      <a class="su-logo" aria-label="AtHomeCare home" href="../../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+      <a class="su-close" href="../../jobs/posts.html" aria-label="Close" title="Close"><svg xmlns="http://www.w3.org/2200/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+    </div>
+    <div class="su-progress" role="progressbar" aria-label="Job post progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="su-progress-bar" data-progress></div>
+    </div>
+  </header>
+
+  <main class="su-main">
+    <h1 class="sr-only">Post a job</h1>
+    <noscript><p class="su-sub">Posting a job needs JavaScript. Please turn it on and reload the page.</p></noscript>
+
+    <!-- ================= hk/when-do-you-need-care ================= -->
+    <section class="su-step" data-step="hk/when-do-you-need-care" aria-labelledby="t-hk-when-do-you-need-care">
+      <div class="su-card"><form class="su-form" data-step-form novalidate>
+<hgroup class="su-head"><h2 id="t-hk-when-do-you-need-care" class="su-title" tabindex="-1">How often do you need cleaning?</h2></hgroup>
+<div class="su-body">
+<ul class="su-options su-options-compact"><li><label class="su-option"><input class="sr-only" type="radio" name="hk-often" value="Weekly" required><span class="su-option-text"><span class="su-option-title">Weekly</span></span><span class="su-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label></li><li><label class="su-option"><input class="sr-only" type="radio" name="hk-often" value="Every other week" required><span class="su-option-text"><span class="su-option-title">Every other week</span></span><span class="su-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label></li><li><label class="su-option"><input class="sr-only" type="radio" name="hk-often" value="Once a month" required><span class="su-option-text"><span class="su-option-title">Once a month</span></span><span class="su-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></label></li></ul>
+<fieldset class="su-group su-group-stack"><legend class="su-legend">Which days?</legend>
+<ul class="su-chips su-chips-days" aria-label="Days"><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="hk-days" value="Sun"><span aria-hidden="true">Sun</span><span class="sr-only">Sunday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="hk-days" value="Mon"><span aria-hidden="true">Mon</span><span class="sr-only">Monday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="hk-days" value="Tue"><span aria-hidden="true">Tue</span><span class="sr-only">Tuesday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="hk-days" value="Wed"><span aria-hidden="true">Wed</span><span class="sr-only">Wednesday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="hk-days" value="Thu"><span aria-hidden="true">Thu</span><span class="sr-only">Thursday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="hk-days" value="Fri"><span aria-hidden="true">Fri</span><span class="sr-only">Friday</span></label></li><li><label class="su-chip su-chip-day"><input class="sr-only" type="checkbox" name="hk-days" value="Sat"><span aria-hidden="true">Sat</span><span class="sr-only">Saturday</span></label></li></ul>
+<ul class="su-chips" aria-label="Times of day" data-times><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-times" value="Mornings"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Mornings</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-times" value="Afternoons"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Afternoons</label></li><li><label class="su-chip"><input class="sr-only" type="checkbox" name="hk-times" value="Evenings"><span class="su-chip-check"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Evenings</label></li></ul>
+<fieldset class="su-group" data-specific hidden><legend class="su-legend">Time</legend>
+<p class="su-pay su-pay-time" aria-live="polite"><span data-dual-out></span></p>
+<div class="su-dual" data-dual="time">
+<label class="sr-only" for="hk-hours-min">Start time</label><input id="hk-hours-min" type="range" name="hk-hours-min" min="0" max="48" step="1" value="18">
+<label class="sr-only" for="hk-hours-max">End time</label><input id="hk-hours-max" type="range" name="hk-hours-max" min="0" max="48" step="1" value="34">
+</div>
+<p class="su-dual-scale" aria-hidden="true"><span>12 AM</span><span>12 PM</span><span>12 AM</span></p>
+<label class="su-check su-check-gap"><input type="checkbox" name="hk-all-days" value="yes">Apply this time to all days</label>
+</fieldset>
+<input type="checkbox" name="hk-specific" value="yes" hidden data-specific-flag>
+<button type="button" class="su-link" data-specific-toggle aria-expanded="false">Add specific times instead</button>
+<label class="su-check"><input type="checkbox" name="hk-vary-days" value="yes">My schedule may vary</label>
+</fieldset>
+</div>
+<div class="su-actions"><button type="button" class="su-btn su-btn-text" data-back>Back</button><button type="submit" class="su-btn su-btn-primary" disabled>Next</button></div>
+</form></div>
+    </section>
+  </main>
+</body>
+
+</html>

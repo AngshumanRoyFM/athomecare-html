@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><!--
+  AtHomeCare: post a job (housekeeping), step "hk/details".
+  Steps follow care.com's job post for this kind of help; the look follows the AtHomeCare sign-up.
+  js/post-job.js keeps the answers for this browser tab, links each step to the next and puts the job on jobs/posts.html.
+  Nothing is sent anywhere yet.
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/signup.css">
+  <link rel="stylesheet" href="../../css/jobs.css">
+  <meta name="theme-color" content="#f2f7f3">
+  <title>Your job was posted! · AtHomeCare</title>
+  <meta name="description" content="Post a job on AtHomeCare and hear from caregivers near you.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../images/athomecare-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;family=Outfit:wght@600;800&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400;1,500&amp;display=swap">
+  <script src="../../js/post-job.js" defer></script>
+</head>
+
+<body class="su-page pj-page" data-page="hk/details" data-root="../../">
+  <header class="su-header">
+    <div class="su-header-inner">
+      <a class="su-logo" aria-label="AtHomeCare home" href="../../landing.html"><span class="inline-flex items-center gap-1"><svg viewBox="0 8 64 48" class="shrink-0 w-9 h-9" aria-hidden="true"><path d="M3 43 32 14l12 12v-7.5c0-.8.7-1.5 1.5-1.5h4c.8 0 1.5.7 1.5 1.5V33l10 10h-9L32 23 12 43z" class="fill-logo-ink"></path><path d="M32 52.5 22.3 42.8a6.1 6.1 0 0 1 9.7-7.4 6.1 6.1 0 0 1 9.7 7.4z" class="fill-logo-accent"></path></svg><span class="font-logo font-[800] leading-none tracking-[-0.035em] text-[22px]"><span class="text-logo-ink">AtHome</span><span class="text-logo-accent">Care</span></span></span></a>
+      <a class="su-close" href="../../jobs/posts.html" aria-label="Close" title="Close"><svg xmlns="http://www.w3.org/2200/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></a>
+    </div>
+  </header>
+
+  <main class="su-main">
+    <h1 class="sr-only">Post a job</h1>
+    <noscript><p class="su-sub">Posting a job needs JavaScript. Please turn it on and reload the page.</p></noscript>
+
+    <!-- ================= hk/details ================= -->
+    <section class="su-step" data-step="hk/details" aria-labelledby="t-hk-details">
+      <div class="su-card"><form class="su-form" data-done-form novalidate>
+<hgroup class="su-head pj-done-head"><span class="pj-done-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 11.3 2 22l10.7-3.79"/><path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/></svg></span><h2 id="t-hk-details" class="su-title" tabindex="-1">Your job was posted!</h2><p class="su-sub">Applications will be sent to your email and messages.</p></hgroup>
+<div class="su-body">
+<p class='pj-done-ask'>Want to add finishing touches to the job title and description?</p>
+<div><label class="pj-area-label" for="job-title">Job title</label>
+<textarea id="job-title" class="su-input su-textarea pj-title-input" name="job-title" rows="2" maxlength="100" required aria-describedby="job-title-count"></textarea>
+<p id="job-title-count" class="su-count" data-count-of="job-title" aria-live="polite"></p></div>
+<div><label class="pj-area-label" for="job-description">Job description</label>
+<textarea id="job-description" class="su-input su-textarea" name="job-description" rows="5" maxlength="850" required aria-describedby="job-description-count"></textarea>
+<p id="job-description-count" class="su-count" data-count-of="job-description" aria-live="polite"></p></div>
+<p class="su-banner su-banner-info pj-tip" role="note"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Jobs with more detail attract more applicants. Say what a usual day looks like, anything special about your home or family, and what matters most to you.</span></p>
+</div>
+<div class="su-actions su-actions-stack"><button type="submit" class="su-btn su-btn-primary">Save changes</button><a class="su-link pj-continue" href="../../jobs/posts.html#posted" data-continue>Continue without editing</a></div>
+</form></div>
+    </section>
+  </main>
+</body>
+
+</html>

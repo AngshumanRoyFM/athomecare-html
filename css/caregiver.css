@@ -1,0 +1,474 @@
+/* =====================================================================
+   AtHomeCare: caregiver sign-up ("I want a care job", get-started/caregiver/)
+   Only what signup.css doesn't already have: the intro list, the job type
+   cards with their average pay, the rate box and the "opportunities" collage.
+   Colours, type and radii come from the tokens in style.css.
+   ===================================================================== */
+
+/* ===== Intro ===== */
+.cg-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cg-intro li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.cg-intro-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--sys-on-primary-container);
+  background: var(--sys-primary-container);
+}
+
+.cg-art {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 16px;
+  border-radius: 24px;
+  background: #fff; /* the illustrations are drawn on white, in both themes */
+}
+
+.cg-art img {
+  width: 30%;
+  max-width: 150px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+/* ===== Job type cards ===== */
+.cg-types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cg-types li {
+  flex: 0 1 calc((100% - 32px) / 3);
+}
+
+.cg-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 20px 16px;
+  border: 2px solid var(--sys-outline-subtle);
+  border-radius: 24px;
+  background: var(--sys-surface);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cg-type:hover {
+  border-color: var(--sys-outline-variant);
+}
+
+.cg-type:has(:checked) {
+  border-color: var(--sys-primary);
+  background: color-mix(in srgb, var(--sys-primary-container) 40%, var(--sys-surface));
+}
+
+.cg-type:has(:focus-visible) {
+  outline: 2px solid var(--sys-focus-ring);
+  outline-offset: 2px;
+}
+
+.cg-type-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  text-align: center;
+  color: var(--sys-on-surface);
+}
+
+.cg-type-name svg {
+  flex-shrink: 0;
+}
+
+.cg-type-img {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cg-type-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cg-type-avg {
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sys-on-primary-container);
+  background: var(--sys-primary-container);
+}
+
+/* ===== What you're open to, your rate ===== */
+.cg-kids {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cg-kids .su-legend {
+  margin: 0;
+}
+
+.cg-kids-unit {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sys-on-surface-variant);
+}
+
+.cg-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pets stay greyed out until a service is ticked, as on care.com */
+[data-pets].is-off .su-check {
+  color: var(--sys-on-surface-variant);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cg-rate .su-legend {
+  margin: 0;
+}
+
+.cg-rate .cg-pay {
+  margin: 4px 0 8px;
+  text-align: left;
+}
+
+.cg-avg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--sys-on-surface);
+  background: var(--sys-primary-subtle);
+}
+
+.cg-avg img {
+  flex-shrink: 0;
+  width: 72px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* ===== "There are … opportunities near you" ===== */
+.cg-opps .su-head {
+  margin-bottom: 24px;
+}
+
+.cg-collage {
+  position: relative;
+  margin: 0 0 8px;
+}
+
+.cg-collage-main {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
+.cg-callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -36px 24px 0;
+  position: relative;
+  padding: 16px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--sys-on-primary-container);
+  background: var(--sys-primary-container);
+}
+
+.cg-callout svg {
+  flex-shrink: 0;
+}
+
+/* ===== Email ===== */
+.cg-banner {
+  margin-bottom: 24px;
+}
+
+/* ===== Welcome ===== */
+.cg-next {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cg-next;
+}
+
+.cg-next li {
+  padding: 20px;
+  border: 1px solid var(--sys-outline-subtle); /* on phones the card is the page colour, so the fill alone doesn't show */
+  border-radius: 20px;
+  background: var(--sys-surface-container);
+  counter-increment: cg-next;
+}
+
+.cg-next li::before {
+  content: counter(cg-next);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  font-weight: 500;
+  color: var(--sys-on-primary);
+  background: var(--sys-primary);
+}
+
+.cg-next h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.cg-next p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sys-on-surface-variant);
+}
+
+.cg-summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--sys-outline-subtle);
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.cg-summary dt {
+  color: var(--sys-on-surface-variant);
+}
+
+.cg-summary dd {
+  margin: 0;
+}
+
+/* ===== Safety first ===== */
+.cg-safety {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cg-safety-art {
+  width: 112px;
+  height: auto;
+}
+
+/* ===== Safety screening plans ===== */
+.cg-plans {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cg-plan {
+  position: relative;
+  height: 100%;
+  border-width: 2px;
+  border-color: var(--sys-outline-subtle);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* .su-plan-main marks the suggested plan; the border follows whichever plan is picked */
+.cg-plan.su-plan-main {
+  border-color: var(--sys-outline-subtle);
+}
+
+.cg-plan:hover {
+  border-color: var(--sys-outline-variant);
+}
+
+.cg-plan:has(:checked) {
+  border-color: var(--sys-primary);
+  background: color-mix(in srgb, var(--sys-primary-container) 30%, var(--sys-surface));
+}
+
+.cg-plan:has(:focus-visible) {
+  outline: 2px solid var(--sys-focus-ring);
+  outline-offset: 2px;
+}
+
+.cg-plan .su-eyebrow,
+.cg-plan .su-plan-title {
+  display: block;
+}
+
+.cg-plan-tag {
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  padding: 2px 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sys-on-primary);
+  background: var(--sys-primary);
+}
+
+.cg-price {
+  font-size: 15px;
+  color: var(--sys-on-surface-variant);
+}
+
+.cg-price strong {
+  font-family: var(--font-family-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  color: var(--sys-on-surface);
+}
+
+.cg-plan-pick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid var(--sys-outline);
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sys-primary);
+}
+
+.cg-plan-pick span:first-child,
+.cg-plan:has(:checked) .cg-plan-pick span:last-child {
+  display: none;
+}
+
+.cg-plan:has(:checked) .cg-plan-pick {
+  border-color: transparent;
+  color: var(--sys-on-primary);
+  background: var(--sys-primary);
+}
+
+.cg-plan:has(:checked) .cg-plan-pick span:first-child {
+  display: inline;
+}
+
+.cg-picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--sys-primary-subtle);
+}
+
+.cg-picked[hidden] {
+  display: none;
+}
+
+.cg-picked p {
+  margin: 0;
+  flex: 1 1 280px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 767px) {
+  .cg-types li {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+
+  .cg-next,
+  .cg-plans {
+    grid-template-columns: 1fr;
+  }
+
+  .cg-plans {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 479px) {
+  .cg-type {
+    padding: 16px 10px;
+  }
+
+  .cg-type-name {
+    font-size: 15px;
+  }
+
+  .cg-callout {
+    margin: -28px 12px 0;
+    font-size: 15px;
+  }
+}
